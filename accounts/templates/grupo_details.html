@@ -42,7 +42,7 @@ Permisos del Grupo | MisMary
         box-sizing: border-box;
     }
 
-    /* ===== ENCABEZADO ===== */
+    /* ENCABEZADO */
 
     .encabezado {
         display: flex;
@@ -66,7 +66,7 @@ Permisos del Grupo | MisMary
         color: var(--terracota);
     }
 
-    /* ===== BOTONES ===== */
+    /* BOTONES */
 
     .btn-mismary {
         display: inline-flex;
@@ -89,6 +89,7 @@ Permisos del Grupo | MisMary
 
     .btn-mismary:hover {
         background: var(--terracota);
+        color: white;
     }
 
     .btn-secundario {
@@ -110,24 +111,7 @@ Permisos del Grupo | MisMary
         flex-wrap: wrap;
     }
 
-    /* ===== INFORMACIÓN ===== */
-
-    .info-permisos {
-        background: var(--arena-suave);
-        border: 1px solid var(--arena);
-        border-radius: 16px;
-        padding: 16px 20px;
-        margin-bottom: 22px;
-        color: var(--cafe-tostado);
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-    .info-permisos strong {
-        color: var(--terracota);
-    }
-
-    /* ===== BLOQUES DE PERMISOS ===== */
+    /* BLOQUES DE PERMISOS */
 
     .permiso-modelo {
         background: var(--blanco);
@@ -194,7 +178,7 @@ Permisos del Grupo | MisMary
         flex-direction: column;
     }
 
-    /* ===== SIN PERMISOS ===== */
+    /* SIN PERMISOS */
 
     .sin-permisos {
         padding: 40px 20px;
@@ -206,7 +190,7 @@ Permisos del Grupo | MisMary
         border-radius: 24px;
     }
 
-    /* ===== RESPONSIVO ===== */
+    /* RESPONSIVO */
 
     @media (max-width: 700px) {
         .encabezado {
@@ -301,7 +285,6 @@ Permisos del Grupo | MisMary
         color: #FFFFFF !important;
         border-color: #FF9255 !important;
     }
-
 </style>
 
 
@@ -312,7 +295,11 @@ Permisos del Grupo | MisMary
     <div class="encabezado">
         <div>
             <h1>Permisos: {{ grupo.name }} 💛</h1>
+<<<<<<< HEAD
             <p>Selecciona las acciones que podrá realizar este grupo dentro del sistema.</p>
+=======
+            <p>Selecciona los permisos que tendrá este grupo dentro del sistema.</p>
+>>>>>>> 03490f3 (Actualizar permisos en español)
         </div>
 
         <a href="{% url 'list_grupos' %}" class="btn-mismary btn-secundario">
@@ -320,6 +307,7 @@ Permisos del Grupo | MisMary
         </a>
     </div>
 
+<<<<<<< HEAD
     <!-- EXPLICACIÓN -->
 
     <div class="info-permisos">
@@ -334,6 +322,10 @@ Permisos del Grupo | MisMary
     </div>
 
     <!-- FORMULARIO -->
+=======
+
+    <!-- FORMULARIO DE PERMISOS -->
+>>>>>>> 03490f3 (Actualizar permisos en español)
 
     <form method="POST">
         {% csrf_token %}
@@ -344,12 +336,17 @@ Permisos del Grupo | MisMary
 
             <section class="permiso-modelo">
 
+<<<<<<< HEAD
                 <!-- NOMBRE DEL MÓDULO -->
+=======
+                <!-- NOMBRE DEL MODELO -->
+>>>>>>> 03490f3 (Actualizar permisos en español)
 
                 <h3>
                     {% if bloque.grouper == "user" %}
                         Usuarios
                     {% elif bloque.grouper == "group" %}
+<<<<<<< HEAD
                         Grupos y roles
                     {% elif bloque.grouper == "producto" %}
                         Productos
@@ -373,6 +370,17 @@ Permisos del Grupo | MisMary
                         Devoluciones
                     {% elif bloque.grouper == "perfil" %}
                         Perfiles
+=======
+                        Grupos
+                    {% elif bloque.grouper == "cliente" %}
+                        Clientes
+                    {% elif bloque.grouper == "producto" %}
+                        Productos
+                    {% elif bloque.grouper == "categoria" %}
+                        Categorías
+                    {% elif bloque.grouper == "abono" %}
+                        Abonos
+>>>>>>> 03490f3 (Actualizar permisos en español)
                     {% else %}
                         {{ bloque.grouper|title }}
                     {% endif %}
@@ -391,6 +399,7 @@ Permisos del Grupo | MisMary
                                 {% if permiso.id in permisos_asignados %}checked{% endif %}
                             >
 
+<<<<<<< HEAD
                             <span class="permiso-texto">
 
                                 {% if "add_" in permiso.codename %}
@@ -425,6 +434,23 @@ Permisos del Grupo | MisMary
                                 {% endif %}
 
                             </span>
+=======
+                            <!-- TRADUCCIÓN DE PERMISOS -->
+
+                            {% with nombre=permiso.codename %}
+                                {% if "add_" in nombre %}
+                                    Agregar {{ permiso.content_type.model }}
+                                {% elif "change_" in nombre %}
+                                    Modificar {{ permiso.content_type.model }}
+                                {% elif "delete_" in nombre %}
+                                    Eliminar {{ permiso.content_type.model }}
+                                {% elif "view_" in nombre %}
+                                    Consultar {{ permiso.content_type.model }}
+                                {% else %}
+                                    {{ permiso.name }}
+                                {% endif %}
+                            {% endwith %}
+>>>>>>> 03490f3 (Actualizar permisos en español)
 
                         </label>
 
@@ -437,11 +463,17 @@ Permisos del Grupo | MisMary
         {% empty %}
 
             <div class="sin-permisos">
+<<<<<<< HEAD
                 No se encontraron permisos disponibles.
                 Verifica que las aplicaciones estén registradas y que las migraciones se hayan ejecutado correctamente.
+=======
+                No se encontraron permisos de la aplicación.
+                Verifica INSTALLED_APPS y ejecuta las migraciones.
+>>>>>>> 03490f3 (Actualizar permisos en español)
             </div>
 
         {% endfor %}
+
 
         <!-- BOTONES -->
 
