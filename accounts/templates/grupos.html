@@ -530,7 +530,7 @@ Grupos | MisMary
                             Administrar permisos
                         </a>
 
-                        {% if grupo.name != 'Administrador' and grupo.name != 'Usuario' and grupo.name != 'Superadministrador' %}
+                        {% if grupo.name != 'Administrador' and grupo.name != 'Vendedor' and grupo.name != 'Superadministrador' %}
                             <form method="POST" action="{% url 'grupo_delete' grupo.id %}">
                                 {% csrf_token %}
                                 <button type="button"
