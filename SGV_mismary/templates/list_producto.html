@@ -613,6 +613,121 @@ Productos | MisMary
     color: #FF9255 !important;
 }
 
+
+/* ==========================================
+   CELULAR: la tabla se convierte en tarjetas
+   (va al final para ganarle al modo oscuro)
+   ========================================== */
+@media (max-width: 700px) {
+
+    .wrap-mismary { padding: 20px 14px; }
+
+    .encabezado h1 { font-size: 22px; }
+    .encabezado p { font-size: 13px; }
+
+    .acciones { width: 100%; }
+    .acciones .btn-mismary { flex: 1; padding: 12px 14px; }
+
+    .buscador .btn-mismary { padding: 12px 18px; }
+
+    /* Categorías: una sola fila que se desliza de lado */
+    .categorias {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 18px;
+        scrollbar-width: none;
+    }
+    .categorias::-webkit-scrollbar { display: none; }
+    .chip-categoria { flex-shrink: 0; }
+
+    .resultados-barra h2 { font-size: 16px; }
+
+    /* Tabla -> tarjetas */
+    .tabla-caja,
+    [data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .tabla-productos,
+    .tabla-productos tbody,
+    .tabla-productos tr,
+    .tabla-productos td { display: block; width: 100%; }
+
+    .tabla-productos thead { display: none; }
+
+    .tabla-productos tbody tr {
+        background: var(--blanco);
+        border: 1px solid var(--arena);
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--sombra-suave);
+    }
+
+    [data-theme="dark"] .tabla-productos tbody tr {
+        background: rgba(104, 14, 22, 0.80) !important;
+        border: 1px solid rgba(255, 170, 140, 0.18) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    .tabla-productos tbody td,
+    [data-theme="dark"] .tabla-productos tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+    }
+
+    .tabla-productos tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--terracota);
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-productos tbody td[data-label]::before { color: #DDB9AE; }
+
+    .tabla-productos tbody td.nombre-producto {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        padding: 0 0 8px !important;
+    }
+
+    .tabla-productos tbody td.col-acciones,
+    [data-theme="dark"] .tabla-productos tbody td.col-acciones {
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed var(--arena) !important;
+    }
+
+    [data-theme="dark"] .tabla-productos tbody td.col-acciones {
+        border-top: 1px dashed rgba(255, 170, 140, 0.25) !important;
+    }
+
+    .btn-tabla { padding: 10px 18px; font-size: 13px; }
+    .btn-eliminar { margin-left: 0; }
+
+    .tabla-productos tbody td.sin-productos,
+    [data-theme="dark"] .tabla-productos tbody td.sin-productos {
+        display: block;
+        text-align: center;
+        padding: 30px 10px !important;
+    }
+}
+
 </style>
 
 
@@ -697,7 +812,7 @@ Productos | MisMary
         <span class="chip-mismary">{{ productos|length }} producto{{ productos|length|pluralize }}</span>
     </div>
 
-    <!-- TABLA DE PRODUCTOS -->
+    <!-- TABLA DE PRODUCTOS (en celular se ve como tarjetas) -->
     <div class="tabla-caja">
         <table class="tabla-productos">
 
@@ -719,22 +834,22 @@ Productos | MisMary
                     <tr>
                         <td class="nombre-producto">{{ producto.nombre }}</td>
 
-                        <td>
+                        <td data-label="Categoría">
                             <span class="chip-tabla">{{ producto.categoria.nombre }}</span>
                         </td>
 
-                        <td class="col-numero">
+                        <td class="col-numero" data-label="Precio compra">
                             {% if producto.precio_compra > 0 %}
                                 $ {{ producto.precio_compra|floatformat:0|intcomma }}
                             {% else %}
                                 <span title="Se completa al registrar un pedido">—</span>
                             {% endif %}
                         </td>
-                        <td class="col-numero precio">$ {{ producto.precio_venta|floatformat:0|intcomma }}</td>
+                        <td class="col-numero precio" data-label="Precio venta">$ {{ producto.precio_venta|floatformat:0|intcomma }}</td>
 
-                        <td class="col-numero">{{ producto.cantidad_disponible }}</td>
+                        <td class="col-numero" data-label="Cantidad">{{ producto.cantidad_disponible }}</td>
 
-                        <td>
+                        <td data-label="Estado">
                             {% if producto.cantidad_disponible > 0 %}
                                 <span class="estado estado-disponible">Disponible</span>
                             {% else %}
