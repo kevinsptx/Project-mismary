@@ -16,24 +16,27 @@ Ingresos | MisMary
         <div class="stat stat-positivo">
             <span class="etiqueta">Ingreso neto</span>
             <span class="valor">$ {{ ingresos.ganancia_productos|floatformat:"0g" }}</span>
+            <small class="descripcion">Es el dinero que ganas.</small>
         </div>
 
         <div class="stat">
             <span class="etiqueta">Ingresos</span>
             <span class="valor">$ {{ ingresos.total_neto|floatformat:"0g" }}</span>
+            <small class="descripcion">Es el dinero recibido menos las devoluciones.</small>
         </div>
 
         <div class="stat">
             <span class="etiqueta">Dinero recibido</span>
             <span class="valor">$ {{ ingresos.total_recibido|floatformat:"0g" }}</span>
+            <small class="descripcion">Es el dinero total que entró.</small>
         </div>
 
         <div class="stat">
             <span class="etiqueta">Devoluciones</span>
             <span class="valor">$ {{ ingresos.total_devuelto|floatformat:"0g" }}</span>
+            <small class="descripcion">Es el dinero de las devoluciones que se han hecho.</small>
         </div>
 
     </section>
-
 
 {% endblock %}
