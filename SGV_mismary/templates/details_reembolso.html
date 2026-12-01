@@ -331,6 +331,186 @@
     }
 }
 
+
+/* ==========================================
+   DETALLE REEMBOLSO - MODO OSCURO
+========================================== */
+
+@media screen {
+
+    /* Contenedor principal */
+
+    html[data-theme="dark"] .rb-wrap {
+        background: transparent !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Título y descripción */
+
+    html[data-theme="dark"] .rb-head h1 {
+        color: #FF9255 !important;
+    }
+
+    html[data-theme="dark"] .rb-head p {
+        color: #E8E0DC !important;
+        opacity: 1 !important;
+        font-size: 15px;
+    }
+
+    /* Tarjeta del dinero devuelto */
+
+    html[data-theme="dark"] .rb-monto {
+        background: #302724 !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .rb-monto::after {
+        background: rgba(255, 255, 255, 0.04) !important;
+    }
+
+    html[data-theme="dark"] .rb-monto small {
+        color: #E8E0DC !important;
+        font-size: 15px;
+        opacity: 1 !important;
+    }
+
+    html[data-theme="dark"] .rb-monto .valor {
+        color: #FFB5AF !important;
+    }
+
+    /* Método de pago */
+
+    html[data-theme="dark"] .rb-monto .metodo {
+        background: #493C35 !important;
+        border: 1px solid #60504B !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Tarjetas de información */
+
+    html[data-theme="dark"] .rb-dato,
+    html[data-theme="dark"] .rb-dato:hover {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .rb-dato span {
+        color: #D8CECA !important;
+        font-size: 13px;
+        opacity: 1 !important;
+    }
+
+    html[data-theme="dark"] .rb-dato strong {
+        color: #FFFFFF !important;
+        font-size: 16px;
+    }
+
+    html[data-theme="dark"] .rb-dato small {
+        color: #E8E0DC !important;
+    }
+
+    html[data-theme="dark"] .rb-dato a {
+        color: #FF9255 !important;
+    }
+
+    /* Contenedor de productos reembolsados */
+
+    html[data-theme="dark"] .rb-productos {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .rb-productos h3 {
+        background: #241E1C !important;
+        color: #FFFFFF !important;
+        font-size: 18px;
+    }
+
+    /* Tabla */
+
+    html[data-theme="dark"] .rb-productos table {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+    }
+
+    /* Encabezado de la tabla */
+
+    html[data-theme="dark"] .rb-productos thead tr,
+    html[data-theme="dark"] .rb-productos thead th {
+        background: #3D2D25 !important;
+        color: #FFFFFF !important;
+        border-color: #60504B !important;
+        opacity: 1 !important;
+        font-size: 14px;
+    }
+
+    /* Registros */
+
+    html[data-theme="dark"] .rb-productos tbody tr,
+    html[data-theme="dark"] .rb-productos tbody td {
+        background: #241E1C !important;
+        color: #FFFFFF !important;
+        border-color: #51423D !important;
+        font-size: 15px;
+    }
+
+    /* Efecto al pasar el cursor */
+
+    html[data-theme="dark"] .rb-productos tbody tr:hover,
+    html[data-theme="dark"] .rb-productos tbody tr:hover td {
+        background: #302724 !important;
+        border-color: #51423D !important;
+    }
+
+    /* Valor total de productos reembolsados */
+
+    html[data-theme="dark"] .rb-productos tfoot tr,
+    html[data-theme="dark"] .rb-productos tfoot td {
+        background: #241E1C !important;
+        color: #FFFFFF !important;
+        border-color: #60504B !important;
+        font-size: 15px;
+    }
+
+    /* Selector del método de pago */
+
+    html[data-theme="dark"] .rb-form select,
+    html[data-theme="dark"] .rb-form select option {
+        background: #302724 !important;
+        color: #FFFFFF !important;
+        border-color: #60504B !important;
+    }
+
+    /* Botón principal naranja */
+
+    html[data-theme="dark"] .rb-btn.principal {
+        background: #FF6B35 !important;
+        color: #FFFFFF !important;
+        border-color: transparent !important;
+    }
+
+    html[data-theme="dark"] .rb-btn.principal:hover {
+        background: #E85A26 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Botón secundario */
+
+    html[data-theme="dark"] .rb-btn.suave {
+        background: #302724 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #60504B !important;
+    }
+
+    html[data-theme="dark"] .rb-btn.suave:hover {
+        background: #403530 !important;
+        color: #FFFFFF !important;
+        border-color: #60504B !important;
+    }
+}
 </style>
 
 <div class="rb-wrap">

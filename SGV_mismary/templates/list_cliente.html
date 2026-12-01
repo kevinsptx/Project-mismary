@@ -7,7 +7,416 @@ Clientes | MisMary
 
 {% block content %}
 
-<style>:root{--cafe-tostado:#4A2C1B;--terracota:#9E3B27;--naranja:#FF6B35;--naranja-hover:#E85A26;--arena:#E8DFC8;--arena-suave:#F5EFE3;--marfil-bg:#FCFAF7;--blanco:#FFFFFF;--sombra-suave:0 10px 25px -5px rgba(74,44,27,.07)}body{background-color:var(--marfil-bg);color:var(--cafe-tostado);font-family:'Fredoka','Quicksand',-apple-system,sans-serif;min-height:100vh;margin:0;padding-bottom:60px}.wrap-mismary{max-width:1040px;margin:0 auto;padding:30px 20px}.wrap-mismary *{box-sizing:border-box}.encabezado{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:25px}.encabezado h1{margin:0;font-size:26px;font-weight:700;color:var(--cafe-tostado)}.encabezado p{margin:4px 0 0 0;font-size:14px;color:var(--terracota)}.btn-mismary{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--naranja);color:#FFF;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s ease}.btn-mismary:hover{background:var(--terracota)}.buscador{display:flex;gap:10px;margin-bottom:26px}.buscador input[type="text"]{flex:1;min-width:0;padding:12px 20px;border:1px solid var(--arena);border-radius:999px;font-size:14px;font-family:inherit;color:var(--cafe-tostado);background:var(--blanco);box-shadow:var(--sombra-suave)}.buscador input[type="text"]:focus{outline:none;border-color:var(--terracota)}.resultados-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}.resultados-barra h2{margin:0;font-size:18px;font-weight:700;color:var(--cafe-tostado)}.chip-mismary{background:var(--arena-suave);color:var(--cafe-tostado);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--arena)}.tabla-caja{background:var(--blanco);border:1px solid var(--arena);border-radius:24px;box-shadow:var(--sombra-suave);overflow-x:auto}.tabla-clientes{width:100%;border-collapse:collapse;font-size:14px}.tabla-clientes thead th{background:var(--arena-suave);color:var(--cafe-tostado);text-align:left;font-size:13px;font-weight:700;padding:16px 20px;border-bottom:1px solid var(--arena);white-space:nowrap}.tabla-clientes tbody td{padding:14px 20px;border-bottom:1px solid var(--arena-suave);vertical-align:middle}.tabla-clientes tbody tr:last-child td{border-bottom:none}.tabla-clientes tbody tr:hover{background:var(--marfil-bg)}.nombre-cliente{font-weight:700;color:var(--cafe-tostado)}.col-acciones{text-align:right !important;white-space:nowrap}.btn-tabla{display:inline-block;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;transition:all .2s ease}.btn-info{background:var(--naranja);color:#FFF}.btn-info:hover{background:var(--naranja-hover)}.btn-historial{background:var(--blanco);color:var(--terracota);border:1px solid var(--terracota);margin-left:4px}.btn-historial:hover{background:var(--terracota);color:#FFF}.sin-clientes{padding:40px 20px;text-align:center;color:#6C5243;font-size:14px;background:var(--arena-suave);border:1px dashed var(--arena);border-radius:24px}@media (max-width:700px){.encabezado{flex-direction:column;align-items:flex-start}.buscador{flex-direction:column}.tabla-clientes thead th,.tabla-clientes tbody td{padding:12px 14px}}.enc-titulo{display:flex;align-items:center;gap:14px}.stk-lista{height:52px;width:auto;flex-shrink:0;transform:rotate(-4deg);filter:drop-shadow(0 4px 6px rgba(74,44,27,.22));transition:transform .25s ease}.enc-titulo:hover .stk-lista{transform:rotate(3deg) scale(1.06)}@media (max-width:520px){.stk-lista{display:none}}[data-theme="dark"] .wrap-mismary{background:transparent !important;background-color:transparent !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}[data-theme="dark"] body{background-color:transparent !important}[data-theme="dark"] .encabezado h1{color:#FF9255 !important}[data-theme="dark"] .encabezado p{color:#DDB9AE !important}[data-theme="dark"] .resultados-barra h2{color:#F8EAE4 !important}[data-theme="dark"] .buscador input[type="text"]{background:rgba(104,14,22,.65) !important;color:#FFE2D2 !important;border:1px solid rgba(255,170,140,.22) !important;box-shadow:none !important}[data-theme="dark"] .buscador input[type="text"]::placeholder{color:#DDB9AE !important}[data-theme="dark"] .buscador input[type="text"]:focus{border-color:#FF9255 !important;outline:none}[data-theme="dark"] .chip-mismary{background:rgba(255,107,53,.12) !important;color:#FFE2D2 !important;border-color:rgba(255,170,140,.22) !important}[data-theme="dark"] .tabla-caja{background:rgba(104,14,22,.80) !important;border:1px solid rgba(255,170,140,.18) !important;box-shadow:0 10px 25px rgba(0,0,0,.20) !important}[data-theme="dark"] .tabla-clientes thead th{background:#8F1B27 !important;color:#FFF0E8 !important;border-bottom:1px solid rgba(255,190,170,.20) !important}[data-theme="dark"] .tabla-clientes tbody td{background:transparent !important;color:#EBD2C9 !important;border-bottom:1px solid rgba(255,190,170,.12) !important}[data-theme="dark"] .tabla-clientes tbody tr:hover td{background:rgba(255,107,53,.09) !important}[data-theme="dark"] .nombre-cliente{color:#FFE2D2 !important}[data-theme="dark"] .btn-info{background:#FF6B35 !important;color:#FFFFFF !important}[data-theme="dark"] .btn-info:hover{background:#E85A26 !important}[data-theme="dark"] .btn-historial{background:rgba(255,255,255,.07) !important;color:#FFE2D2 !important;border:1px solid rgba(255,170,140,.25) !important}[data-theme="dark"] .btn-historial:hover{background:#9A1B26 !important;color:#FFFFFF !important;border-color:#FF9255 !important}[data-theme="dark"] .sin-clientes{background:rgba(104,14,22,.55) !important;color:#EBD2C9 !important;border:1px dashed rgba(255,170,140,.25) !important}[data-theme="dark"] .paginacion-mismary{background:rgba(104,14,22,.80) !important;color:#EBD2C9 !important;border-color:rgba(255,170,140,.18) !important}[data-theme="dark"] .paginacion-info strong{color:#FFE2D2 !important}[data-theme="dark"] .pagina-numero,[data-theme="dark"] .pagina-flecha{background:rgba(255,255,255,.07) !important;color:#FFE2D2 !important;border-color:rgba(255,170,140,.22) !important}[data-theme="dark"] .pagina-numero:hover,[data-theme="dark"] .pagina-flecha:hover{background:#9A1B26 !important;color:#FFFFFF !important;border-color:#FF9255 !important}[data-theme="dark"] .pagina-numero.activa{background:#B32635 !important;color:#FFFFFF !important;border-color:#B32635 !important}[data-theme="dark"] .pagina-puntos{color:#FF9255 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover,[data-theme="dark"] .tabla-clientes tbody tr:hover td{background:rgba(255,107,53,.09) !important;background-color:rgba(255,107,53,.09) !important;color:#EBD2C9 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover td *{color:inherit}[data-theme="dark"] .tabla-clientes tbody tr:hover .nombre-cliente{color:#FFE2D2 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover .btn-info{color:#FFFFFF !important}[data-theme="dark"] .tabla-clientes tbody tr:hover .btn-historial{color:#FFE2D2 !important}.paginacion-mismary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:18px 0 28px;padding:14px 18px;background:#FFFFFF;border:1px solid #E8DFC8;border-radius:16px;color:#6C5243;font-family:'Fredoka','Quicksand',sans-serif;font-size:13px}.paginacion-info strong{color:#4A2C1B}.paginacion-controles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}.pagina-numero,.pagina-flecha{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:1px solid #E8DFC8;border-radius:10px;background:#F5EFE3;color:#4A2C1B;text-decoration:none;font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease}.pagina-numero:hover,.pagina-flecha:hover{background:#FF6B35;border-color:#FF6B35;color:#FFFFFF}.pagina-numero.activa{background:#9E3B27;border-color:#9E3B27;color:#FFFFFF;cursor:default}.pagina-flecha{font-size:21px;line-height:1}.pagina-flecha.deshabilitada{opacity:.4;cursor:not-allowed}.pagina-puntos{padding:0 4px;color:#9E3B27}@media (max-width:600px){.paginacion-mismary{justify-content:center;text-align:center}.paginacion-info{width:100%}}</style>
+<style>
+
+
+/* ===== TARJETAS DE CLIENTES EN CELULAR ===== */
+
+@media (max-width: 700px) {
+
+    .tabla-caja,
+    [data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible;
+        border-radius: 0;
+    }
+
+    .tabla-clientes,
+    .tabla-clientes tbody,
+    .tabla-clientes tr,
+    .tabla-clientes td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-clientes thead {
+        display: none;
+    }
+
+    /* Diseño de cada tarjeta */
+
+    .tabla-clientes tbody tr {
+        background: var(--blanco);
+        border: 1px solid var(--arena);
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--sombra-suave);
+    }
+
+    /* Tarjetas en modo oscuro */
+
+    [data-theme="dark"] .tabla-clientes tbody tr {
+        background: rgba(104, 14, 22, 0.80) !important;
+        border: 1px solid rgba(255, 170, 140, 0.18) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Información del cliente */
+
+    .tabla-clientes tbody td,
+    [data-theme="dark"] .tabla-clientes tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas de la información */
+
+    .tabla-clientes tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--terracota);
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-clientes tbody td[data-label]::before {
+        color: #DDB9AE;
+    }
+
+    /* Nombre del cliente */
+
+    .tabla-clientes tbody td.nombre-cliente {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        padding: 0 0 8px !important;
+    }
+
+    /* Contenedor de botones */
+
+    .tabla-clientes tbody td.col-acciones,
+    [data-theme="dark"] .tabla-clientes tbody td.col-acciones {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed var(--arena) !important;
+    }
+
+    [data-theme="dark"] .tabla-clientes tbody td.col-acciones {
+        border-top: 1px dashed rgba(255, 170, 140, 0.25) !important;
+    }
+
+    /* Botones */
+
+    .btn-tabla {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .btn-historial {
+        margin-left: 0;
+    }
+}
+
+
+/* ==========================================
+   LISTA DE CLIENTES - MODO OSCURO
+========================================== */
+
+/* Título y descripción */
+
+html[data-theme="dark"] .wrap-mismary .encabezado h1 {
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .encabezado p {
+    color: #E8E0DC !important;
+    font-size: 15px;
+}
+
+/* Buscador */
+
+html[data-theme="dark"] .wrap-mismary .buscador input[type="text"] {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .buscador input::placeholder {
+    color: #D8CECA !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .buscador input[type="text"]:focus {
+    border-color: #FF9255 !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
+}
+
+/* Clientes registrados */
+
+html[data-theme="dark"] .resultados-barra h2 {
+    color: #FFFFFF !important;
+    font-size: 20px;
+}
+
+/* Contador de clientes */
+
+html[data-theme="dark"] .wrap-mismary .chip-mismary {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] .wrap-mismary .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .tabla-clientes {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] .wrap-mismary .tabla-clientes thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+    font-size: 15px !important;
+}
+
+/* Filas de clientes */
+
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr,
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+    font-size: 15px !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:hover,
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:hover td {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+}
+
+/* Nombre del cliente */
+
+html[data-theme="dark"] .wrap-mismary .nombre-cliente,
+html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:hover .nombre-cliente {
+    color: #FFFFFF !important;
+}
+
+/* Botones principales */
+
+html[data-theme="dark"] .wrap-mismary .btn-mismary,
+html[data-theme="dark"] .wrap-mismary .btn-info {
+    background: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .btn-mismary:hover,
+html[data-theme="dark"] .wrap-mismary .btn-info:hover {
+    background: #E85A26 !important;
+}
+
+/* Botón Ver historial */
+
+html[data-theme="dark"] .wrap-mismary .btn-historial {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .btn-historial:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Cuando no hay clientes */
+
+html[data-theme="dark"] .wrap-mismary .sin-clientes {
+    background: #241E1C !important;
+    border: 1px dashed #60504B !important;
+    color: #E8E0DC !important;
+}
+
+/* Paginación */
+
+html[data-theme="dark"] .wrap-mismary .paginacion-mismary {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .paginacion-info strong {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .pagina-numero,
+html[data-theme="dark"] .wrap-mismary .pagina-flecha {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .pagina-numero:hover,
+html[data-theme="dark"] .wrap-mismary .pagina-flecha:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   TARJETAS DE CLIENTES EN CELULAR
+========================================== */
+
+@media (max-width: 700px) {
+
+    html[data-theme="dark"] .wrap-mismary .tabla-caja {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr td,
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:nth-child(even) td,
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:hover td {
+        background: transparent !important;
+        color: #FFFFFF !important;
+        border: none !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody tr:hover {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+    }
+
+    html[data-theme="dark"] .tabla-clientes tbody td[data-label]::before {
+        color: #FFFFFF !important;
+        font-size: 14px;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-clientes tbody td.col-acciones {
+        border-top: 1px dashed #60504B !important;
+    }
+
+}
+
+/* ==========================================
+   PAGINACIÓN DE CLIENTES - MODO OSCURO
+========================================== */
+
+/* Contenedor principal */
+
+html[data-theme="dark"] body .paginacion-mismary {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Texto de los registros */
+
+html[data-theme="dark"] body .paginacion-info,
+html[data-theme="dark"] body .paginacion-info strong {
+    color: #FFFFFF !important;
+    font-size: 15px;
+}
+
+/* Números y flechas */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero:hover,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Página seleccionada */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+/* Flechas deshabilitadas */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha.deshabilitada {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #A89B95 !important;
+    opacity: 0.5 !important;
+}
+
+/* Centrar correctamente las flechas */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    line-height: 1 !important;
+}
+
+html[data-theme="dark"] body .pagina-flecha svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
+:root{--cafe-tostado:#4A2C1B;--terracota:#9E3B27;--naranja:#FF6B35;--naranja-hover:#E85A26;--arena:#E8DFC8;--arena-suave:#F5EFE3;--marfil-bg:#FCFAF7;--blanco:#FFFFFF;--sombra-suave:0 10px 25px -5px rgba(74,44,27,.07)}body{background-color:var(--marfil-bg);color:var(--cafe-tostado);font-family:'Fredoka','Quicksand',-apple-system,sans-serif;min-height:100vh;margin:0;padding-bottom:60px}.wrap-mismary{max-width:1040px;margin:0 auto;padding:30px 20px}.wrap-mismary *{box-sizing:border-box}.encabezado{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:25px}.encabezado h1{margin:0;font-size:26px;font-weight:700;color:var(--cafe-tostado)}.encabezado p{margin:4px 0 0 0;font-size:14px;color:var(--terracota)}.btn-mismary{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--naranja);color:#FFF;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s ease}.btn-mismary:hover{background:var(--terracota)}.buscador{display:flex;gap:10px;margin-bottom:26px}.buscador input[type="text"]{flex:1;min-width:0;padding:12px 20px;border:1px solid var(--arena);border-radius:999px;font-size:14px;font-family:inherit;color:var(--cafe-tostado);background:var(--blanco);box-shadow:var(--sombra-suave)}.buscador input[type="text"]:focus{outline:none;border-color:var(--terracota)}.resultados-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}.resultados-barra h2{margin:0;font-size:18px;font-weight:700;color:var(--cafe-tostado)}.chip-mismary{background:var(--arena-suave);color:var(--cafe-tostado);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--arena)}.tabla-caja{background:var(--blanco);border:1px solid var(--arena);border-radius:24px;box-shadow:var(--sombra-suave);overflow-x:auto}.tabla-clientes{width:100%;border-collapse:collapse;font-size:14px}.tabla-clientes thead th{background:var(--arena-suave);color:var(--cafe-tostado);text-align:left;font-size:13px;font-weight:700;padding:16px 20px;border-bottom:1px solid var(--arena);white-space:nowrap}.tabla-clientes tbody td{padding:14px 20px;border-bottom:1px solid var(--arena-suave);vertical-align:middle}.tabla-clientes tbody tr:last-child td{border-bottom:none}.tabla-clientes tbody tr:hover{background:var(--marfil-bg)}.nombre-cliente{font-weight:700;color:var(--cafe-tostado)}.col-acciones{text-align:right !important;white-space:nowrap}.btn-tabla{display:inline-block;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;transition:all .2s ease}.btn-info{background:var(--naranja);color:#FFF}.btn-info:hover{background:var(--naranja-hover)}.btn-historial{background:var(--blanco);color:var(--terracota);border:1px solid var(--terracota);margin-left:4px}.btn-historial:hover{background:var(--terracota);color:#FFF}.sin-clientes{padding:40px 20px;text-align:center;color:#6C5243;font-size:14px;background:var(--arena-suave);border:1px dashed var(--arena);border-radius:24px}@media (max-width:700px){.encabezado{flex-direction:column;align-items:flex-start}.buscador{flex-direction:column}.tabla-clientes thead th,.tabla-clientes tbody td{padding:12px 14px}}.enc-titulo{display:flex;align-items:center;gap:14px}.stk-lista{height:52px;width:auto;flex-shrink:0;transform:rotate(-4deg);filter:drop-shadow(0 4px 6px rgba(74,44,27,.22));transition:transform .25s ease}.enc-titulo:hover .stk-lista{transform:rotate(3deg) scale(1.06)}@media (max-width:520px){.stk-lista{display:none}}[data-theme="dark"] .wrap-mismary{background:transparent !important;background-color:transparent !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}[data-theme="dark"] body{background-color:transparent !important}[data-theme="dark"] .encabezado h1{color:#FF9255 !important}[data-theme="dark"] .encabezado p{color:#DDB9AE !important}[data-theme="dark"] .resultados-barra h2{color:#F8EAE4 !important}[data-theme="dark"] .buscador input[type="text"]{background:rgba(104,14,22,.65) !important;color:#FFE2D2 !important;border:1px solid rgba(255,170,140,.22) !important;box-shadow:none !important}[data-theme="dark"] .buscador input[type="text"]::placeholder{color:#DDB9AE !important}[data-theme="dark"] .buscador input[type="text"]:focus{border-color:#FF9255 !important;outline:none}[data-theme="dark"] .chip-mismary{background:rgba(255,107,53,.12) !important;color:#FFE2D2 !important;border-color:rgba(255,170,140,.22) !important}[data-theme="dark"] .tabla-caja{background:rgba(104,14,22,.80) !important;border:1px solid rgba(255,170,140,.18) !important;box-shadow:0 10px 25px rgba(0,0,0,.20) !important}[data-theme="dark"] .tabla-clientes thead th{background:#8F1B27 !important;color:#FFF0E8 !important;border-bottom:1px solid rgba(255,190,170,.20) !important}[data-theme="dark"] .tabla-clientes tbody td{background:transparent !important;color:#EBD2C9 !important;border-bottom:1px solid rgba(255,190,170,.12) !important}[data-theme="dark"] .tabla-clientes tbody tr:hover td{background:rgba(255,107,53,.09) !important}[data-theme="dark"] .nombre-cliente{color:#FFE2D2 !important}[data-theme="dark"] .btn-info{background:#FF6B35 !important;color:#FFFFFF !important}[data-theme="dark"] .btn-info:hover{background:#E85A26 !important}[data-theme="dark"] .btn-historial{background:rgba(255,255,255,.07) !important;color:#FFE2D2 !important;border:1px solid rgba(255,170,140,.25) !important}[data-theme="dark"] .btn-historial:hover{background:#9A1B26 !important;color:#FFFFFF !important;border-color:#FF9255 !important}[data-theme="dark"] .sin-clientes{background:rgba(104,14,22,.55) !important;color:#EBD2C9 !important;border:1px dashed rgba(255,170,140,.25) !important}[data-theme="dark"] .paginacion-mismary{background:rgba(104,14,22,.80) !important;color:#EBD2C9 !important;border-color:rgba(255,170,140,.18) !important}[data-theme="dark"] .paginacion-info strong{color:#FFE2D2 !important}[data-theme="dark"] .pagina-numero,[data-theme="dark"] .pagina-flecha{background:rgba(255,255,255,.07) !important;color:#FFE2D2 !important;border-color:rgba(255,170,140,.22) !important}[data-theme="dark"] .pagina-numero:hover,[data-theme="dark"] .pagina-flecha:hover{background:#9A1B26 !important;color:#FFFFFF !important;border-color:#FF9255 !important}[data-theme="dark"] .pagina-numero.activa{background:#B32635 !important;color:#FFFFFF !important;border-color:#B32635 !important}[data-theme="dark"] .pagina-puntos{color:#FF9255 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover,[data-theme="dark"] .tabla-clientes tbody tr:hover td{background:rgba(255,107,53,.09) !important;background-color:rgba(255,107,53,.09) !important;color:#EBD2C9 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover td *{color:inherit}[data-theme="dark"] .tabla-clientes tbody tr:hover .nombre-cliente{color:#FFE2D2 !important}[data-theme="dark"] .tabla-clientes tbody tr:hover .btn-info{color:#FFFFFF !important}[data-theme="dark"] .tabla-clientes tbody tr:hover .btn-historial{color:#FFE2D2 !important}.paginacion-mismary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:18px 0 28px;padding:14px 18px;background:#FFFFFF;border:1px solid #E8DFC8;border-radius:16px;color:#6C5243;font-family:'Fredoka','Quicksand',sans-serif;font-size:13px}.paginacion-info strong{color:#4A2C1B}.paginacion-controles{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}.pagina-numero,.pagina-flecha{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:1px solid #E8DFC8;border-radius:10px;background:#F5EFE3;color:#4A2C1B;text-decoration:none;font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease}.pagina-numero:hover,.pagina-flecha:hover{background:#FF6B35;border-color:#FF6B35;color:#FFFFFF}.pagina-numero.activa{background:#9E3B27;border-color:#9E3B27;color:#FFFFFF;cursor:default}.pagina-flecha{font-size:21px;line-height:1}.pagina-flecha.deshabilitada{opacity:.4;cursor:not-allowed}.pagina-puntos{padding:0 4px;color:#9E3B27}@media (max-width:600px){.paginacion-mismary{justify-content:center;text-align:center}.paginacion-info{width:100%}}
+
+</style>
 
 
 <div class="wrap-mismary">
@@ -164,29 +573,125 @@ Clientes | MisMary
     </div>
 
     {% if page_obj.paginator.num_pages > 1 %}
-    <nav class="paginacion-controles" aria-label="Paginación">
-        {% if page_obj.has_previous %}
-            <a class="pagina-flecha" href="{{ previous_url }}" aria-label="Página anterior">‹</a>
+<nav class="paginacion-controles" aria-label="Paginación">
+
+    {% if page_obj.has_previous %}
+
+        <a class="pagina-flecha"
+           href="{{ previous_url }}"
+           aria-label="Página anterior">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M15 6 L9 12 L15 18"/>
+
+            </svg>
+
+        </a>
+
+    {% else %}
+
+        <span class="pagina-flecha deshabilitada"
+              aria-disabled="true"
+              aria-label="Página anterior">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M15 6 L9 12 L15 18"/>
+
+            </svg>
+
+        </span>
+
+    {% endif %}
+
+
+    {% for enlace in pagination_links %}
+
+        {% if enlace.is_ellipsis %}
+
+            <span class="pagina-puntos">
+                {{ enlace.number }}
+            </span>
+
+        {% elif enlace.is_current %}
+
+            <span class="pagina-numero activa"
+                  aria-current="page">
+                {{ enlace.number }}
+            </span>
+
         {% else %}
-            <span class="pagina-flecha deshabilitada" aria-disabled="true">‹</span>
+
+            <a class="pagina-numero"
+               href="{{ enlace.url }}">
+                {{ enlace.number }}
+            </a>
+
         {% endif %}
 
-        {% for enlace in pagination_links %}
-            {% if enlace.is_ellipsis %}
-                <span class="pagina-puntos">{{ enlace.number }}</span>
-            {% elif enlace.is_current %}
-                <span class="pagina-numero activa" aria-current="page">{{ enlace.number }}</span>
-            {% else %}
-                <a class="pagina-numero" href="{{ enlace.url }}">{{ enlace.number }}</a>
-            {% endif %}
-        {% endfor %}
+    {% endfor %}
 
-        {% if page_obj.has_next %}
-            <a class="pagina-flecha" href="{{ next_url }}" aria-label="Página siguiente">›</a>
-        {% else %}
-            <span class="pagina-flecha deshabilitada" aria-disabled="true">›</span>
-        {% endif %}
-    </nav>
+
+    {% if page_obj.has_next %}
+
+        <a class="pagina-flecha"
+           href="{{ next_url }}"
+           aria-label="Página siguiente">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M9 6 L15 12 L9 18"/>
+
+            </svg>
+
+        </a>
+
+    {% else %}
+
+        <span class="pagina-flecha deshabilitada"
+              aria-disabled="true"
+              aria-label="Página siguiente">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M9 6 L15 12 L9 18"/>
+
+            </svg>
+
+        </span>
+
+    {% endif %}
+
+</nav>
     {% endif %}
 </div>
 {% endif %}

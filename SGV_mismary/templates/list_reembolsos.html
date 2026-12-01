@@ -7,6 +7,148 @@
 {% block content %}
 
 <style>
+
+
+/* ===== TARJETAS DE REEMBOLSOS EN CELULAR ===== */
+
+@media (max-width: 700px) {
+
+    .reembolsos-caja,
+    [data-theme="dark"] .reembolsos-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0;
+    }
+
+    .tabla-reembolsos,
+    .tabla-reembolsos tbody,
+    .tabla-reembolsos tr,
+    .tabla-reembolsos td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .tabla-reembolsos thead {
+        display: none;
+    }
+
+    /* Diseño de cada tarjeta */
+
+    .tabla-reembolsos tbody tr {
+        background: var(--blanco, #FFFFFF);
+        border: 1px solid var(--arena, #E8DFC8);
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--sombra-suave);
+    }
+
+    /* Tarjetas en modo oscuro */
+
+    [data-theme="dark"] .tabla-reembolsos tbody tr {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Información del reembolso */
+
+    .tabla-reembolsos tbody td,
+    [data-theme="dark"] .tabla-reembolsos tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas de información */
+
+    .tabla-reembolsos tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--terracota, #9E3B27);
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-reembolsos tbody td[data-label]::before {
+        color: #DDB9AE;
+    }
+
+    /* Número del reembolso */
+
+    .tabla-reembolsos tbody td:first-child {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 0 0 8px !important;
+    }
+
+    /* Contenedor de acciones */
+
+    .tabla-reembolsos tbody td.col-acciones,
+    [data-theme="dark"] .tabla-reembolsos tbody td.col-acciones {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed var(--arena, #E8DFC8) !important;
+    }
+
+    [data-theme="dark"] .tabla-reembolsos tbody td.col-acciones {
+        border-top: 1px dashed #60504B !important;
+    }
+
+    /* Botón de detalles */
+
+    .boton-reembolso {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    /* Cuando no existen reembolsos */
+
+    .tabla-reembolsos tbody td.sin-resultados,
+    [data-theme="dark"] .tabla-reembolsos tbody td.sin-resultados {
+        display: block;
+        text-align: center;
+        padding: 30px 10px !important;
+    }
+
+    /* Paginación en celular */
+
+    .paginacion-mismary {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .paginacion-info {
+        width: 100%;
+    }
+
+    .paginacion-controles {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+
+
     .reembolsos-contenedor {
         max-width: 1100px;
         margin: 35px auto;
@@ -314,202 +456,157 @@
         }
     }
 
-/* =====================================================
-   REEMBOLSOS · ADAPTACIÓN AL MODO OSCURO DE MISMARY
-   ===================================================== */
-
-[data-theme="dark"] .reembolsos-contenedor {
-    color: #F8EAE4;
-}
-
-/* Encabezado */
-[data-theme="dark"] .reembolsos-encabezado h1 {
-    background: linear-gradient(90deg, #FF6B35, #FFB27A);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-[data-theme="dark"] .reembolsos-encabezado p {
-    color: #DDB9AE;
-}
-
-/* Buscador */
-[data-theme="dark"] .buscador-reembolsos input {
-    background: #2E0508;
-    color: #F8EAE4;
-    border: 1px solid rgba(255, 170, 140, 0.25);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-}
-
-[data-theme="dark"] .buscador-reembolsos input::placeholder {
-    color: #BFA098;
-}
-
-[data-theme="dark"] .buscador-reembolsos input:focus {
-    border-color: #FF6B35;
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.16);
-}
-
-[data-theme="dark"] .btn-buscar {
-    background: linear-gradient(135deg, #FF9255, #E5522A);
-    color: #FFFFFF;
-}
-
-[data-theme="dark"] .btn-buscar:hover {
-    background: #C43B32;
-}
-
-[data-theme="dark"] .btn-limpiar {
-    background: #650E17;
-    border-color: rgba(255, 170, 140, 0.22);
-    color: #F8EAE4;
-}
-
-[data-theme="dark"] .btn-limpiar:hover {
-    background: #831822;
-    border-color: #FF6B35;
-    color: #FFB27A;
-}
-
-/* Mensajes */
-[data-theme="dark"] .mensaje-reembolso {
-    background: #650E17;
-    color: #F8EAE4;
-    border: 1px solid rgba(255, 170, 140, 0.2);
-}
-
-/* Resultados */
-[data-theme="dark"] .resultados-barra h2 {
-    color: #F8EAE4;
-}
-
-[data-theme="dark"] .chip-mismary {
-    background: rgba(255, 107, 53, 0.13);
-    color: #FFB27A;
-    border-color: rgba(255, 170, 140, 0.25);
-}
-
-/* Contenedor de la tabla */
-[data-theme="dark"] .reembolsos-caja {
-    background: rgba(104, 14, 22, 0.85);
-    border: 1px solid rgba(255, 170, 140, 0.2);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-}
-
-/* Encabezados de tabla */
-[data-theme="dark"] .reembolsos-contenedor .tabla-reembolsos th {
-    background: #9A1B26 !important;
-    color: #FFE2D2 !important;
-    border-color: rgba(255, 170, 140, 0.2) !important;
-}
-
-/* Celdas */
-[data-theme="dark"] .reembolsos-contenedor .tabla-reembolsos td {
-    background: #650E17 !important;
-    color: #F8EAE4 !important;
-    border-color: rgba(255, 170, 140, 0.15) !important;
-}
-
-[data-theme="dark"] .reembolsos-contenedor .tabla-reembolsos tbody tr:nth-child(even) td {
-    background: #70111B !important;
-}
-
-[data-theme="dark"] .reembolsos-contenedor .tabla-reembolsos tbody tr:hover td {
-    background: #831822 !important;
-}
-
-/* Montos */
-[data-theme="dark"] .precio-reembolso {
-    color: #FFB27A !important;
-}
-
-/* Estado */
-[data-theme="dark"] .estado-reembolso {
-    background: rgba(255, 107, 53, 0.12);
-    color: #FFD2B8;
-    border: 1px solid rgba(255, 170, 140, 0.25);
-}
-
-/* Botón de detalles */
-[data-theme="dark"] .boton-reembolso {
-    background: linear-gradient(135deg, #FF9255, #E5522A);
-    color: #FFFFFF;
-    transition: all 0.2s ease;
-}
-
-[data-theme="dark"] .boton-reembolso:hover {
-    background: #C43B32;
-    color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25);
-}
-
-/* Sin resultados */
-[data-theme="dark"] .sin-resultados {
-    color: #DDB9AE !important;
-}
-
-/* Paginación */
-[data-theme="dark"] .paginacion-mismary {
-    background: rgba(104, 14, 22, 0.85);
-    border-color: rgba(255, 170, 140, 0.2);
-    color: #DDB9AE;
-}
-
-[data-theme="dark"] .paginacion-info strong {
-    color: #FFB27A;
-}
-
-[data-theme="dark"] .pagina-numero,
-[data-theme="dark"] .pagina-flecha {
-    background: #650E17;
-    border-color: rgba(255, 170, 140, 0.25);
-    color: #F8EAE4;
-}
-
-[data-theme="dark"] .pagina-numero:hover,
-[data-theme="dark"] .pagina-flecha:hover {
-    background: #FF6B35;
-    border-color: #FF6B35;
-    color: #FFFFFF;
-}
-
-[data-theme="dark"] .pagina-numero.activa {
-    background: linear-gradient(135deg, #FF9255, #E5522A);
-    border-color: #FF6B35;
-    color: #FFFFFF;
-}
-
-[data-theme="dark"] .pagina-puntos {
-    color: #FFB27A;
-}
-
-[data-theme="dark"] .pagina-flecha.deshabilitada {
-    opacity: 0.35;
-}
-
-/* Transiciones suaves */
-.reembolsos-caja,
-.paginacion-mismary,
-.buscador-reembolsos input,
-.btn-limpiar,
-.chip-mismary {
-    transition: background 0.25s ease,
-                border-color 0.25s ease,
-                color 0.25s ease;
-}
-
-/* =================================================
-   MODO OSCURO: INTEGRAR REEMBOLSOS CON EL FONDO BASE
-   ================================================= */
-
-[data-theme="dark"] .reembolsos-contenedor {
+/* REEMBOLSOS - MODO OSCURO */
+html[data-theme="dark"] body .reembolsos-contenedor {
     background: transparent !important;
-    background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .reembolsos-encabezado h1 {
+    background: none !important;
+    -webkit-text-fill-color: #FF9255 !important;
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .reembolsos-encabezado p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .resultados-barra h2 {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .buscador-reembolsos input,
+html[data-theme="dark"] body .reembolsos-contenedor .btn-limpiar,
+html[data-theme="dark"] body .reembolsos-contenedor .btn-limpiar:hover,
+html[data-theme="dark"] body .reembolsos-contenedor .chip-mismary,
+html[data-theme="dark"] body .reembolsos-contenedor .mensaje-reembolso,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-numero,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-flecha {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .buscador-reembolsos input::placeholder {
+    color: #C5B8B2 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .buscador-reembolsos input:focus {
+    border-color: #FF9255 !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .btn-buscar,
+html[data-theme="dark"] body .reembolsos-contenedor .btn-buscar:hover,
+html[data-theme="dark"] body .reembolsos-contenedor .boton-reembolso,
+html[data-theme="dark"] body .reembolsos-contenedor .boton-reembolso:hover,
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:hover .boton-reembolso {
+    background: #FF6B35 !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .reembolsos-caja,
+html[data-theme="dark"] body .reembolsos-contenedor .paginacion-mismary {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr,
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:hover,
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:hover td {
+    background: #302724 !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody td.precio-reembolso {
+    color: #FFB5AF !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .estado-reembolso {
+    background: #49302D !important;
+    color: #FFB5AF !important;
+    border-color: #80504B !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .paginacion-info,
+html[data-theme="dark"] body .reembolsos-contenedor .paginacion-info strong,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-puntos {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-numero.activa,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-numero:hover,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-flecha:not(.deshabilitada):hover {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-numero,
+html[data-theme="dark"] body .reembolsos-contenedor .pagina-flecha {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+
+html[data-theme="dark"] body .reembolsos-contenedor .reembolsos-caja {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr td,
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:nth-child(even) td,
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody tr:hover td {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody td[data-label]::before {
+    color: #E8E0DC !important;
+}
+
+html[data-theme="dark"] body .reembolsos-contenedor .tabla-reembolsos tbody td.col-acciones {
+    border-top: 1px dashed #60504B !important;
+}
 }
 
 </style>
@@ -590,41 +687,43 @@
                     <tr>
                         <td>#{{ reembolso.id }}</td>
 
-                        <td>#{{ reembolso.venta.id }}</td>
+                        <td data-label="Venta">#{{ reembolso.venta.id }}</td>
 
-                        <td>{{ reembolso.venta.cliente.nombre }}</td>
+                        <td data-label="Cliente">
+                            {{ reembolso.venta.cliente.nombre }}
+                        </td>
 
-                        <td>
-                            {% for d in reembolso.venta.detalles.all %}
+                        <td data-label="Productos">
+                                {% for d in reembolso.venta.detalles.all %}
                                 {{ d.producto.nombre }} (x{{ d.cantidad }}){% if not forloop.last %}, {% endif %}
                             {% endfor %}
                         </td>
 
-                        <td class="precio-reembolso">
+                        <td class="precio-reembolso" data-label="Monto">
                             $ {{ reembolso.monto|floatformat:0|intcomma }}
                         </td>
 
-                        <td>
+                        <td data-label="Estado">
                             <span class="estado-reembolso">
                                 {{ reembolso.estado }}
                             </span>
                         </td>
 
-                        <td>
-                            {% if reembolso.registrado_por %}
+                        <td data-label="Quién reembolsó">
+                                {% if reembolso.registrado_por %}
                                 {{ reembolso.registrado_por.get_full_name|default:reembolso.registrado_por.username }}
                             {% else %}
                                 -
                             {% endif %}
                         </td>
 
-                        <td>
+                        <td data-label="Fecha">
                             {{ reembolso.fecha_devolucion|default:reembolso.fecha_solicitud|date:"d/m/Y H:i" }}
                         </td>
 
-                        <td>
+                        <td class="col-acciones">
                             <a
-                                class="boton-reembolso"
+                            class="boton-reembolso"
                                 href="{% url 'details_reembolso' reembolso.id %}">
                                 Ver detalles
                             </a>

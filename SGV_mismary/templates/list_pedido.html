@@ -9,6 +9,146 @@ Pedidos | MisMary
 {% block content %}
 
 <style>
+
+
+/* ===== TARJETAS DE PEDIDOS EN CELULAR ===== */
+
+@media (max-width: 700px) {
+
+    .tabla-caja,
+    [data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0;
+    }
+
+    .tabla-pedidos,
+    .tabla-pedidos tbody,
+    .tabla-pedidos tr,
+    .tabla-pedidos td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .tabla-pedidos thead {
+        display: none;
+    }
+
+    /* Diseño de cada tarjeta */
+
+    .tabla-pedidos tbody tr {
+        background: var(--blanco);
+        border: 1px solid var(--arena);
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--sombra-suave);
+    }
+
+    /* Tarjetas en modo oscuro */
+
+    [data-theme="dark"] .tabla-pedidos tbody tr {
+        background: rgba(104, 14, 22, 0.80) !important;
+        border: 1px solid rgba(255, 170, 140, 0.18) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Información del pedido */
+
+    .tabla-pedidos tbody td,
+    [data-theme="dark"] .tabla-pedidos tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas de información */
+
+    .tabla-pedidos tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--terracota);
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-pedidos tbody td[data-label]::before {
+        color: #DDB9AE;
+    }
+
+    /* Nombre del proveedor */
+
+    .tabla-pedidos tbody td.nombre-proveedor {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 0 0 8px !important;
+    }
+
+    /* Contenedor de acciones */
+
+    .tabla-pedidos tbody td.col-acciones,
+    [data-theme="dark"] .tabla-pedidos tbody td.col-acciones {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed var(--arena) !important;
+    }
+
+    [data-theme="dark"] .tabla-pedidos tbody td.col-acciones {
+        border-top: 1px dashed rgba(255, 170, 140, 0.25) !important;
+    }
+
+    /* Botones */
+
+    .btn-tabla {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    /* Cuando no existen pedidos */
+
+    .tabla-pedidos tbody td.sin-pedidos,
+    [data-theme="dark"] .tabla-pedidos tbody td.sin-pedidos {
+        display: block;
+        text-align: center;
+        padding: 30px 10px !important;
+    }
+
+    /* Paginación en celular */
+
+    .paginacion-mismary {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .paginacion-info {
+        width: 100%;
+    }
+
+    .paginacion-controles {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+
     :root {
         --cafe-tostado: #4A2C1B;
         --terracota: #9E3B27;
@@ -541,6 +681,152 @@ Pedidos | MisMary
 }
 
 
+/* ==========================================
+   PEDIDOS A PROVEEDORES - MODO OSCURO
+========================================== */
+
+/* Título y descripción */
+
+html[data-theme="dark"] .contenido h1 {
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] .contenido h1 + p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+}
+
+/* Historial de pedidos */
+
+html[data-theme="dark"] .contenido h2 {
+    color: #FFFFFF !important;
+}
+
+/* Contador de pedidos */
+
+html[data-theme="dark"] .contenido .chip-mismary {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] body .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] body .contenido table thead,
+html[data-theme="dark"] body .contenido table thead tr,
+html[data-theme="dark"] body .contenido table thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+    font-size: 15px !important;
+}
+
+/* Filas de la tabla */
+
+html[data-theme="dark"] body .contenido table tbody tr,
+html[data-theme="dark"] body .contenido table tbody td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+    font-size: 15px !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] body .contenido table tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .contenido table tbody tr:hover,
+html[data-theme="dark"] body .contenido table tbody tr:hover td {
+    background: #302724 !important;
+    border-color: #51423D !important;
+}
+
+/* ==========================================
+   PAGINACIÓN
+========================================== */
+
+html[data-theme="dark"] body .contenido .paginacion,
+html[data-theme="dark"] body .contenido .paginacion-mismary {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Texto de los registros */
+
+html[data-theme="dark"] body .paginacion-info,
+html[data-theme="dark"] body .paginacion-info strong {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+}
+
+/* Números y flechas centradas */
+
+html[data-theme="dark"] body .contenido :is(
+    .paginacion,
+    .paginacion-mismary
+) :is(
+    .pagina-numero,
+    .pagina-flecha,
+    .pagina-link
+) {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .contenido :is(
+    .paginacion,
+    .paginacion-mismary
+) :is(
+    .pagina-numero,
+    .pagina-flecha,
+    .pagina-link
+):hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Página seleccionada */
+
+html[data-theme="dark"] body .contenido :is(
+    .paginacion,
+    .paginacion-mismary
+) :is(
+    .pagina-numero,
+    .pagina-link
+).activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+
 </style>
 
 <div class="wrap-mismary">
@@ -593,14 +879,14 @@ Pedidos | MisMary
                     <tr>
                         <td class="nombre-proveedor">{{ p.proveedor }}</td>
 
-                        <td>{{ p.fecha }}</td>
+                        <td data-label="Fecha">{{ p.fecha }}</td>
 
-                        <td class="col-numero costo-total">
+                        <td class="col-numero costo-total" data-label="Costo total">
                             $ {{ p.costo_total|floatformat:0|intcomma }}
                         </td>
 
-                        <td>
-                            {% if p.estado == 'Pendiente' %}
+                        <td data-label="Estado">
+                             {% if p.estado == 'Pendiente' %}
                                 <span class="estado estado-pendiente">Pendiente</span>
                             {% elif p.estado == 'Recibido' %}
                                 <span class="estado estado-recibido">Recibido</span>

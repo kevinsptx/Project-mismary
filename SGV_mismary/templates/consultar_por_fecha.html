@@ -374,6 +374,194 @@
             align-items: flex-start;
         }
     }
+
+    /* ==========================================
+   CONSULTAR MOVIMIENTOS POR FECHA
+   MODO OSCURO
+========================================== */
+
+/* Título y descripción */
+
+html[data-theme="dark"] .encabezado-fecha h1 {
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] .encabezado-fecha p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+}
+
+/* Contenedor del filtro de fechas */
+
+html[data-theme="dark"] body .wrap-mismary .filtro-box {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Etiquetas de las fechas */
+
+html[data-theme="dark"] .campo-fecha label {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600;
+}
+
+/* Campos de fecha */
+
+html[data-theme="dark"] body .campo-fecha input {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    box-shadow: none !important;
+    color-scheme: dark;
+}
+
+/* Campo seleccionado */
+
+html[data-theme="dark"] body .campo-fecha input:focus {
+    background: #302724 !important;
+    border-color: #FF9255 !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
+}
+
+/* Iconos del calendario */
+
+html[data-theme="dark"] .campo-fecha input::-webkit-calendar-picker-indicator {
+    opacity: 1 !important;
+    filter: none !important;
+    cursor: pointer;
+}
+
+/* Botón Consultar */
+
+html[data-theme="dark"] .filtro-box .btn-buscar {
+    background: #FF6B35 !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .filtro-box .btn-buscar:hover {
+    background: #E85A26 !important;
+}
+
+/* Icono de la lupa */
+
+html[data-theme="dark"] .btn-buscar .emoji-blanco {
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Botón Volver a ventas */
+
+html[data-theme="dark"] .encabezado-fecha .btn-mismary {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .encabezado-fecha .btn-mismary:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+
+/* ==========================================
+   RESULTADOS DE LA CONSULTA
+========================================== */
+
+/* Títulos de los resultados */
+
+html[data-theme="dark"] .wrap-mismary h2 {
+    color: #FF9255 !important;
+}
+
+/* Contenedor de las tablas */
+
+html[data-theme="dark"] body .wrap-mismary .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Encabezados */
+
+html[data-theme="dark"] body .tabla-caja thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+    font-size: 15px !important;
+}
+
+/* Filas */
+
+html[data-theme="dark"] body .tabla-caja tbody tr,
+html[data-theme="dark"] body .tabla-caja tbody td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+    font-size: 15px !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:hover td {
+    background: #302724 !important;
+    border-color: #51423D !important;
+}
+
+/* Valores destacados */
+
+html[data-theme="dark"] body .tabla-caja tbody td strong {
+    color: #FF9255 !important;
+}
+
+/* Mensaje sin resultados */
+
+html[data-theme="dark"] body .sin-resultados {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #E8E0DC !important;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   PAGINACIÓN
+========================================== */
+
+html[data-theme="dark"] body .paginacion {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .paginacion-info {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .paginacion .pagina-link {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .paginacion .pagina-link:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] body .paginacion .pagina-link.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
 </style>
 
 <div class="wrap-mismary">

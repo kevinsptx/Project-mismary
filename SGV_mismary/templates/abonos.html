@@ -6,6 +6,158 @@
 
 {% block content %}
 <style>
+
+
+/* ===== TARJETAS DE ABONOS EN CELULAR ===== */
+
+@media (max-width: 700px) {
+
+    .tabla-caja,
+    [data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0;
+    }
+
+    .tabla-abonos,
+    .tabla-abonos tbody,
+    .tabla-abonos tr,
+    .tabla-abonos td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .tabla-abonos thead {
+        display: none;
+    }
+
+    /* Diseño de cada tarjeta */
+
+    .tabla-abonos tbody tr {
+        background: #FFFFFF;
+        border: 1px solid #E8DFC8;
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 10px 25px -5px rgba(74, 44, 27, 0.07);
+    }
+
+    /* Tarjetas en modo oscuro */
+
+    [data-theme="dark"] .tabla-abonos tbody tr {
+        background: rgba(104, 14, 22, 0.80) !important;
+        border: 1px solid rgba(255, 170, 140, 0.18) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Información del abono */
+
+    .tabla-abonos tbody td,
+    [data-theme="dark"] .tabla-abonos tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas de información */
+
+    .tabla-abonos tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: #9E3B27;
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-abonos tbody td[data-label]::before {
+        color: #DDB9AE;
+    }
+
+    /* Nombre del cliente */
+
+    .tabla-abonos tbody td.nombre-cliente {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 0 0 8px !important;
+    }
+
+    /* Valor abonado */
+
+    .tabla-abonos tbody td.monto-abono {
+        color: #2E7D32;
+        font-weight: 700;
+    }
+
+    [data-theme="dark"] .tabla-abonos tbody td.monto-abono {
+        color: #81C784 !important;
+    }
+
+    /* Contenedor de acciones */
+
+    .tabla-abonos tbody td.col-accion,
+    [data-theme="dark"] .tabla-abonos tbody td.col-accion {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed #E8DFC8 !important;
+    }
+
+    [data-theme="dark"] .tabla-abonos tbody td.col-accion {
+        border-top: 1px dashed rgba(255, 170, 140, 0.25) !important;
+    }
+
+    /* Botón abonar */
+
+    .btn-abonar {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    /* Etiqueta pagado */
+
+    .etiqueta-pagado {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    /* Paginación en celular */
+
+    .paginacion-mismary {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .paginacion-info {
+        width: 100%;
+    }
+
+    .paginacion-controles {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+
+
+
     .wrap-mismary { 
         max-width: 1040px; 
         margin: 0 auto; 
@@ -155,6 +307,219 @@
     .enc-titulo:hover .stk-lista { transform: rotate(3deg) scale(1.06); }
 
     @media (max-width: 520px) { .stk-lista { display: none; } }
+
+
+    /* ==========================================
+   REGISTRO GENERAL DE ABONOS - MODO OSCURO
+========================================== */
+
+/* Título y descripción */
+
+html[data-theme="dark"] .encabezado-abonos h1 {
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] .encabezado-abonos p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+}
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] body .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] body .tabla-caja thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+    font-size: 15px !important;
+}
+
+/* Filas de la tabla */
+
+html[data-theme="dark"] body .tabla-caja tbody tr,
+html[data-theme="dark"] body .tabla-caja tbody tr td,
+html[data-theme="dark"] body .tabla-caja tbody tr:first-child,
+html[data-theme="dark"] body .tabla-caja tbody tr:first-child td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+    font-size: 15px !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:hover,
+html[data-theme="dark"] body .tabla-caja tbody tr:hover td {
+    background: #302724 !important;
+    border-color: #51423D !important;
+}
+
+/* Nombre del cliente */
+
+html[data-theme="dark"] body .tabla-caja .nombre-cliente,
+html[data-theme="dark"] body .tabla-caja td strong {
+    color: #FFFFFF !important;
+}
+
+/* Valor abonado */
+
+html[data-theme="dark"] body .tabla-caja tbody td.monto-abono,
+html[data-theme="dark"] body .tabla-caja tbody tr:hover td.monto-abono {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+/* Botón Abonar */
+
+html[data-theme="dark"] body .tabla-caja .btn-abonar {
+    background: #FF6B35 !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .tabla-caja .btn-abonar:hover {
+    background: #E85A26 !important;
+    border-color: transparent !important;
+}
+
+/* Estado pagado */
+
+html[data-theme="dark"] body .etiqueta-pagado {
+    background: #26382B !important;
+    border: 1px solid #405C46 !important;
+    color: #A8E6AD !important;
+}
+
+/* Botón Volver a ventas */
+
+html[data-theme="dark"] body .encabezado-abonos .btn-mismary {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .encabezado-abonos .btn-mismary:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Mensaje cuando no hay abonos */
+
+html[data-theme="dark"] body .mensaje-vacio {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #E8E0DC !important;
+}
+
+
+/* ==========================================
+   PAGINACIÓN
+========================================== */
+
+html[data-theme="dark"] body .paginacion-mismary {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Texto de los registros */
+
+html[data-theme="dark"] body .paginacion-info,
+html[data-theme="dark"] body .paginacion-info strong {
+    color: #FFFFFF !important;
+    font-size: 15px;
+}
+
+/* Números y flechas */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero:hover,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Página activa */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+/* Flechas deshabilitadas */
+
+html[data-theme="dark"] body .pagina-flecha.deshabilitada {
+    opacity: .4 !important;
+}
+
+
+/* ==========================================
+   ABONOS EN CELULAR
+========================================== */
+
+@media (max-width: 700px) {
+
+    html[data-theme="dark"] body .tabla-caja {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] body .tabla-caja .tabla-abonos tbody tr {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] body .tabla-caja .tabla-abonos tbody tr td,
+    html[data-theme="dark"] body .tabla-caja .tabla-abonos tbody tr:nth-child(even) td,
+    html[data-theme="dark"] body .tabla-caja .tabla-abonos tbody tr:hover td {
+        background: transparent !important;
+    }
+
+    html[data-theme="dark"] body .tabla-abonos td[data-label]::before {
+        color: #FFFFFF !important;
+        font-size: 14px !important;
+    }
+
+    html[data-theme="dark"] body .tabla-abonos td.col-accion {
+        border-top: 1px dashed #60504B !important;
+    }
+
+}
+
 </style>
 
 <div class="wrap-mismary">
@@ -184,10 +549,18 @@
             <tbody>
                 {% for abono in abonos %}
                 <tr>
-                    <td><strong>{{ abono.deuda.cliente.nombre }}</strong></td>
-                    <td>$ {{ abono.deuda.valor_total|floatformat:0|intcomma }}</td>
-                    <td>{{ abono.fecha }}</td>
-                    <td class="monto-abono">$ {{ abono.valor|floatformat:0|intcomma }}</td>
+                    <td class="nombre-cliente">
+                         <strong>{{ abono.deuda.cliente.nombre }}</strong>
+                    </td>
+                    <td data-label="Total venta">
+                        $ {{ abono.deuda.valor_total|floatformat:0|intcomma }}
+                    </td>
+                    <td data-label="Fecha abono">
+                        {{ abono.fecha }}
+                    </td>
+                    <td class="monto-abono" data-label="Valor abonado">
+                        $ {{ abono.valor|floatformat:0|intcomma }}
+                    </td>
                     <td class="col-accion">
                         {% if abono.deuda.saldo > 0 %}
                             <a href="{% url 'registrar_abono' abono.deuda.id %}" class="btn-abonar">

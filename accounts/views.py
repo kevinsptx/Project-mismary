@@ -44,38 +44,37 @@ def obtener_permisos_negocio():
     ).select_related('content_type').order_by('content_type__model', 'codename')
 
 
+
 def crear_roles_base(forzar=False):
 
     app = obtener_app_negocio()
+
     if app is None:
         return
 
     permisos = obtener_permisos_negocio()
-    permisos_usuario = permisos.filter(
+
+    permisos_vendedor = permisos.filter(
         Q(codename__startswith='view_') |
         Q(codename__startswith='add_')
     )
 
     for nombre, permisos_base in (
         ('Administrador', permisos),
-        ('Usuario', permisos_usuario),
+        ('Vendedor', permisos_vendedor),
     ):
-        grupo, _ = Group.objects.get_or_create(name=nombre)
+
+        grupo, _ = Group.objects.get_or_create(
+            name=nombre
+        )
+
         permisos_actuales = grupo.permissions.filter(
             content_type__app_label=app.label
         )
 
-        if forzar:
-            # Agrega lo que falte
+        if forzar or not permisos_actuales.exists():
             grupo.permissions.add(*permisos_base)
 
-            # "Usuario" nunca debe poder editar ni eliminar
-            if nombre == 'Usuario':
-                grupo.permissions.remove(*permisos_actuales.exclude(
-                    id__in=permisos_base.values_list('id', flat=True)
-                ))
-        elif not permisos_actuales.exists():
-            grupo.permissions.add(*permisos_base)
 
 
 def permisos_del_grupo(grupo, app):
@@ -207,7 +206,7 @@ def list_grupos(request):
         nombre = request.POST.get('nombre', '').strip()
         if not nombre:
             messages.error(request, 'Escribe el nombre del grupo.')
-        elif nombre.lower() == 'superadministrador':
+        elif nombre.lower() in ['superadministrador', 'usuario']:
             messages.error(request, 'Ese nombre está reservado para la cuenta principal.')
         elif Group.objects.filter(name__iexact=nombre).exists():
             messages.error(request, 'Ese grupo ya existe.')
@@ -250,7 +249,7 @@ def grupo_details(request, grupo_id):
 @require_POST
 def grupo_delete(request, grupo_id):
     grupo = get_object_or_404(Group, id=grupo_id)
-    if grupo.name in ['Administrador', 'Usuario', 'Superadministrador']:
+    if grupo.name in ['Administrador', 'Vendedor', 'Superadministrador']:
         messages.error(request, 'No puedes eliminar los roles principales.')
     else:
         grupo.delete()

@@ -4,39 +4,202 @@
 Ingresos | MisMary
 {% endblock %}
 
-{% block rep_titulo %}Ingresos <span class="icono-titulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 7.2 L20.6 6.9 L20.8 17 L3.3 17.3 Z"/><circle cx="12" cy="12.1" r="2.6"/><path d="M6.4 12 L6.5 12.1"/><path d="M17.6 12 L17.7 12.1"/></svg></span>{% endblock %}
+{% block rep_titulo %}
+Ingresos
+<span class="icono-titulo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3.4 7.2 L20.6 6.9 L20.8 17 L3.3 17.3 Z"/>
+        <circle cx="12" cy="12.1" r="2.6"/>
+        <path d="M6.4 12 L6.5 12.1"/>
+        <path d="M17.6 12 L17.7 12.1"/>
+    </svg>
+</span>
+{% endblock %}
 
-{% block rep_subtitulo %}Resumen del dinero que ya recibiste{% endblock %}
+{% block rep_subtitulo %}
+Resumen del dinero que ya recibiste
+{% endblock %}
 
 {% block rep_cuerpo %}
 
-    <!-- RESUMEN -->
-    <section class="resumen">
+<style>
 
-        <div class="stat stat-positivo">
-            <span class="etiqueta">Ingreso neto</span>
-            <span class="valor">$ {{ ingresos.ganancia_productos|floatformat:"0g" }}</span>
-            <small class="descripcion">Es el dinero que ganas.</small>
-        </div>
+/* ==========================================
+   TARJETAS DE INGRESOS - MODO NOCHE
+========================================== */
 
-        <div class="stat">
-            <span class="etiqueta">Ingresos</span>
-            <span class="valor">$ {{ ingresos.total_neto|floatformat:"0g" }}</span>
-            <small class="descripcion">Es el dinero recibido menos las devoluciones.</small>
-        </div>
+@media screen {
 
-        <div class="stat">
-            <span class="etiqueta">Dinero recibido</span>
-            <span class="valor">$ {{ ingresos.total_recibido|floatformat:"0g" }}</span>
-            <small class="descripcion">Es el dinero total que entró.</small>
-        </div>
+    /* Fondo de las tarjetas */
 
-        <div class="stat">
-            <span class="etiqueta">Devoluciones</span>
-            <span class="valor">$ {{ ingresos.total_devuelto|floatformat:"0g" }}</span>
-            <small class="descripcion">Es el dinero de las devoluciones que se han hecho.</small>
-        </div>
+    html[data-theme="dark"] .resumen .stat {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+        color: #FFFFFF !important;
+    }
 
-    </section>
+
+    /* Evitar bordes naranjas */
+
+    html[data-theme="dark"] .resumen .stat:hover {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+        box-shadow: none !important;
+    }
+
+
+    /* Títulos de las tarjetas */
+
+    html[data-theme="dark"] .resumen .stat .etiqueta {
+        color: #E8E0DC !important;
+        font-size: 15px !important;
+        font-weight: 500;
+    }
+
+
+    /* Valores monetarios */
+
+    html[data-theme="dark"] .resumen .stat .valor {
+        color: #FFFFFF !important;
+        font-size: 28px !important;
+        font-weight: 700;
+    }
+
+
+    /* Ingreso neto */
+
+    html[data-theme="dark"] .resumen .stat-positivo {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+    }
+
+    html[data-theme="dark"] .resumen .stat-positivo .valor {
+        color: #81C995 !important;
+    }
+
+
+    /* Ingresos */
+
+    html[data-theme="dark"] .resumen .stat:nth-child(2) .valor {
+        color: #FFB5AF !important;
+    }
+
+
+    /* Dinero recibido */
+
+    html[data-theme="dark"] .resumen .stat:nth-child(3) .valor {
+        color: #FFFFFF !important;
+    }
+
+
+    /* Devoluciones */
+
+    html[data-theme="dark"] .resumen .stat:nth-child(4) .valor {
+        color: #FFAA80 !important;
+    }
+
+
+    /* Descripción de cada tarjeta */
+
+    html[data-theme="dark"] .resumen .stat .descripcion {
+        color: #D8CECA !important;
+        font-size: 14px !important;
+        line-height: 1.5;
+        opacity: 1 !important;
+    }
+
+}
+
+
+/* Adaptación para celulares */
+
+@media screen and (max-width: 700px) {
+
+    html[data-theme="dark"] .resumen .stat .valor {
+        font-size: 24px !important;
+    }
+
+    html[data-theme="dark"] .resumen .stat .descripcion {
+        font-size: 13px !important;
+    }
+
+}
+
+</style>
+
+
+<!-- RESUMEN -->
+
+<section class="resumen">
+
+    <div class="stat stat-positivo">
+
+        <span class="etiqueta">
+            Ingreso neto
+        </span>
+
+        <span class="valor">
+            $ {{ ingresos.ganancia_productos|floatformat:"0g" }}
+        </span>
+
+        <small class="descripcion">
+            Es el dinero que ganas.
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="etiqueta">
+            Ingresos
+        </span>
+
+        <span class="valor">
+            $ {{ ingresos.total_neto|floatformat:"0g" }}
+        </span>
+
+        <small class="descripcion">
+            Es el dinero recibido menos las devoluciones.
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="etiqueta">
+            Dinero recibido
+        </span>
+
+        <span class="valor">
+            $ {{ ingresos.total_recibido|floatformat:"0g" }}
+        </span>
+
+        <small class="descripcion">
+            Es el dinero total que entró.
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span class="etiqueta">
+            Devoluciones
+        </span>
+
+        <span class="valor">
+            $ {{ ingresos.total_devuelto|floatformat:"0g" }}
+        </span>
+
+        <small class="descripcion">
+            Es el dinero de las devoluciones que se han hecho.
+        </small>
+
+    </div>
+
+</section>
 
 {% endblock %}

@@ -532,6 +532,188 @@ Productos Más Vendidos | MisMary
             width: 100%;
         }
     }
+
+    /* ==========================================
+   PRODUCTOS MÁS VENDIDOS - MODO OSCURO
+========================================== */
+
+/* Paneles principales */
+
+html[data-theme="dark"] .wrap-mismary .panel {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Mantener el borde discreto */
+
+html[data-theme="dark"] .wrap-mismary .panel:hover {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+}
+
+/* Títulos */
+
+html[data-theme="dark"] .wrap-mismary .encabezado h1,
+html[data-theme="dark"] .wrap-mismary .panel h2 {
+    color: #FF9255 !important;
+}
+
+/* Descripciones sin franjas de fondo */
+
+html[data-theme="dark"] .wrap-mismary .panel-desc,
+html[data-theme="dark"] .wrap-mismary .encabezado p {
+    background: transparent !important;
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+    font-weight: 500;
+}
+
+/* Etiquetas de las fechas */
+
+html[data-theme="dark"] .campo-fecha label {
+    color: #FFFFFF !important;
+    font-size: 15px;
+}
+
+/* Campos de fecha */
+
+html[data-theme="dark"] .campo-fecha input {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .campo-fecha input:focus {
+    border-color: #FF9255 !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
+}
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] .wrap-mismary .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+html[data-theme="dark"] .wrap-mismary .tabla-vendidos {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] .tabla-vendidos thead,
+html[data-theme="dark"] .tabla-vendidos thead tr,
+html[data-theme="dark"] .tabla-vendidos thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+/* Filas de resultados */
+
+html[data-theme="dark"] .tabla-vendidos tbody tr,
+html[data-theme="dark"] .tabla-vendidos tbody tr td,
+html[data-theme="dark"] .tabla-vendidos tbody tr:first-child,
+html[data-theme="dark"] .tabla-vendidos tbody tr:first-child td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] .tabla-vendidos tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] .tabla-vendidos tbody tr:hover,
+html[data-theme="dark"] .tabla-vendidos tbody tr:hover td {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+}
+
+/* Nombre del producto */
+
+html[data-theme="dark"] .tabla-vendidos .nombre-producto {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+}
+
+/* Cantidad vendida */
+
+html[data-theme="dark"] .chip-cantidad {
+    background: #3D2D25 !important;
+    border: 1px solid #60504B !important;
+    color: #FFAA80 !important;
+    font-size: 14px !important;
+}
+
+/* Botón consultar ventas */
+
+html[data-theme="dark"] .panel .btn-mismary {
+    background: #FF6B35 !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+html[data-theme="dark"] .panel .btn-mismary:hover {
+    background: #E85A26 !important;
+}
+
+/* Botón regresar a productos */
+
+html[data-theme="dark"] .encabezado .btn-secundario {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .encabezado .btn-secundario:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Cuando no hay resultados */
+
+html[data-theme="dark"] .sin-resultados {
+    background: #302724 !important;
+    border: 1px dashed #60504B !important;
+    color: #E8E0DC !important;
+}
+
+/* Paginación */
+
+html[data-theme="dark"] .wrap-mismary .paginacion-mismary {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] .pagina-numero,
+html[data-theme="dark"] .pagina-flecha {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pagina-numero:hover,
+html[data-theme="dark"] .pagina-flecha:hover:not(:disabled) {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
 </style>
 
 <div class="wrap-mismary">

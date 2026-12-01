@@ -728,6 +728,178 @@ Productos | MisMary
     }
 }
 
+/* ==========================================
+   PRODUCTOS - MODO OSCURO
+========================================== */
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] .tabla-caja {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    box-shadow: none !important;
+}
+
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] .tabla-productos thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+
+/* Filas de productos */
+
+html[data-theme="dark"] .tabla-productos tbody tr,
+html[data-theme="dark"] .tabla-productos tbody td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+
+/* Filas alternadas */
+
+html[data-theme="dark"] .tabla-productos tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] .tabla-productos tbody tr:hover,
+html[data-theme="dark"] .tabla-productos tbody tr:hover td {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+
+/* Nombre del producto */
+
+html[data-theme="dark"] .nombre-producto {
+    color: #FFFFFF !important;
+}
+
+
+/* Categorías */
+
+html[data-theme="dark"] .chip-tabla {
+    background: #3D2D25 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Paginación */
+
+html[data-theme="dark"] .paginacion-mismary {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pagina-numero,
+html[data-theme="dark"] .pagina-flecha {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pagina-numero:hover,
+html[data-theme="dark"] .pagina-flecha:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   PRODUCTOS EN CELULAR
+========================================== */
+
+@media (max-width: 700px) {
+
+    html[data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .tabla-productos {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    html[data-theme="dark"] .tabla-productos tbody tr {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .tabla-productos tbody tr td,
+    html[data-theme="dark"] .tabla-productos tbody tr:nth-child(even) td,
+    html[data-theme="dark"] .tabla-productos tbody tr:hover td {
+        background: transparent !important;
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .tabla-productos tbody tr:hover {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+    }
+
+    html[data-theme="dark"] .tabla-productos td[data-label]::before {
+        color: #FFFFFF !important;
+        font-size: 15px;
+    }
+
+    html[data-theme="dark"] .tabla-productos td.col-acciones {
+        border-top: 1px dashed #60504B !important;
+    }
+
+}
+
+/* ==========================================
+   BUSCADOR DE PRODUCTOS - MODO OSCURO
+========================================== */
+
+html[data-theme="dark"] body .contenido
+input[placeholder="Buscar producto por nombre..."] {
+    background: #302724 !important;
+    background-image: none !important;
+    border: 1px solid #60504B !important;
+    border-radius: 999px !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+/* Texto interior */
+
+html[data-theme="dark"] body .contenido
+input[placeholder="Buscar producto por nombre..."]::placeholder {
+    color: #D8CECA !important;
+    opacity: 1 !important;
+}
+
+/* Al seleccionar el buscador */
+
+html[data-theme="dark"] body .contenido
+input[placeholder="Buscar producto por nombre..."]:focus {
+    background: #302724 !important;
+    border-color: #FF6B35 !important;
+    outline: none !important;
+}
+
 </style>
 
 

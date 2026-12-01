@@ -81,7 +81,37 @@ def filtrar_por_fecha(consulta, fecha_inicio, fecha_fin):
 # ============================================================
 @login_required
 def home(request):
-    return render(request, 'home.html')
+
+    app_label = Cliente._meta.app_label
+    usuario = request.user
+
+    contexto = {}
+
+    # Ingresos netos
+    if usuario.has_perms([
+        f'{app_label}.view_pago',
+        f'{app_label}.view_abono'
+    ]):
+        ingresos = datos_ingresos(None, None)
+        contexto['total_ingresos'] = ingresos['total_neto']
+
+    # Egresos
+    if usuario.has_perm(f'{app_label}.view_gasto'):
+        gastos = datos_gastos(None, None)
+        contexto['total_egresos'] = gastos['total']
+
+    # Dinero pendiente por cobrar
+    if usuario.has_perm(f'{app_label}.view_deuda'):
+        deudas = datos_clientes_deuda()
+        contexto['total_por_cobrar'] = deudas['total_saldo']
+
+    # Cantidad de ventas
+    if usuario.has_perm(f'{app_label}.view_venta'):
+        contexto['total_ventas'] = Venta.objects.exclude(
+            estado='Cancelada'
+        ).count()
+
+    return render(request, 'home.html', contexto)
 # ============================================================
 # 4. CLIENTES
 # ============================================================

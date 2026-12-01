@@ -240,6 +240,167 @@ Registrar Venta | MisMary
 
     [data-theme="dark"] .btn-secundario:hover { background: rgba(255, 255, 255, 0.12); }
 
+
+/* ==========================================
+   REGISTRAR VENTA - MODO OSCURO
+========================================== */
+
+/* Título */
+
+html[data-theme="dark"] .contenido h1 {
+    color: #FF9255 !important;
+}
+
+/* Descripción */
+
+html[data-theme="dark"] .contenido h1 + p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
+}
+
+/* Contenedor del formulario */
+
+html[data-theme="dark"] .contenido form {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Etiquetas */
+
+html[data-theme="dark"] .contenido form label {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 500;
+}
+
+/* Campos del formulario */
+
+html[data-theme="dark"] .contenido form input:not([type="hidden"]),
+html[data-theme="dark"] .contenido form select {
+    background-color: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    box-shadow: none !important;
+    color-scheme: dark;
+}
+
+/* Campos seleccionados */
+
+html[data-theme="dark"] .contenido form input:focus,
+html[data-theme="dark"] .contenido form select:focus {
+    border-color: #FF9255 !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
+}
+
+/* ==========================================
+   FLECHAS DE LOS SELECTORES
+========================================== */
+
+html[data-theme="dark"] .contenido form select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+
+    background-position: right 18px center !important;
+    background-repeat: no-repeat !important;
+    background-size: 15px 15px !important;
+
+    padding-right: 42px !important;
+}
+
+/* Opciones de los selectores */
+
+html[data-theme="dark"] .contenido form select option {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+}
+
+/* ==========================================
+   VALORES DE LA VENTA
+========================================== */
+
+html[data-theme="dark"] .contenido form :is(
+    .total-box,
+    .saldo-box,
+    .resumen-total,
+    .resumen-saldo,
+    .total-venta,
+    .saldo-pendiente
+) {
+    background: #302724 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Valores destacados */
+
+html[data-theme="dark"] .contenido form :is(
+    .total-box,
+    .saldo-box,
+    .resumen-total,
+    .resumen-saldo
+) strong {
+    color: #FFAA80 !important;
+    font-size: 20px !important;
+}
+
+/* ==========================================
+   BOTONES
+========================================== */
+
+/* Registrar venta */
+
+html[data-theme="dark"] .contenido form button[type="submit"] {
+    background: #FF6B35 !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .contenido form button[type="submit"]:hover {
+    background: #E85A26 !important;
+}
+
+/* Agregar producto y volver a ventas */
+
+html[data-theme="dark"] .contenido form :is(
+    .btn-secundario,
+    .btn-agregar,
+    .btn-volver
+) {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .contenido form :is(
+    .btn-secundario,
+    .btn-agregar,
+    .btn-volver
+):hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Botón quitar producto */
+
+html[data-theme="dark"] .contenido form :is(
+    .btn-quitar,
+    .btn-eliminar
+) {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFB5AF !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+}
 </style>
 
 <div class="wrap-mismary">

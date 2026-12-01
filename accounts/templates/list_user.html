@@ -8,6 +8,190 @@ Usuarios | MisMary
 
 <style>
 
+
+/* ===== TARJETAS DE USUARIOS EN CELULAR ===== */
+
+@media (max-width: 700px) {
+
+    .tabla-caja,
+    [data-theme="dark"] .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0;
+    }
+
+    .tabla-usuarios,
+    .tabla-usuarios tbody,
+    .tabla-usuarios tr,
+    .tabla-usuarios td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .tabla-usuarios thead {
+        display: none;
+    }
+
+    /* Diseño de cada tarjeta */
+
+    .tabla-usuarios tbody tr {
+        background: var(--blanco, #FFFFFF);
+        border: 1px solid var(--arena, #E8DFC8);
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 10px 25px -5px rgba(74, 44, 27, 0.07);
+    }
+
+    /* Tarjetas en modo oscuro */
+
+    [data-theme="dark"] .tabla-usuarios tbody tr {
+        background: rgba(104, 14, 22, 0.80) !important;
+        border: 1px solid rgba(255, 170, 140, 0.18) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+    }
+
+    /* Información del usuario */
+
+    .tabla-usuarios tbody td,
+    [data-theme="dark"] .tabla-usuarios tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 7px 0 !important;
+        border: 0 !important;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Etiquetas */
+
+    .tabla-usuarios tbody td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--terracota, #9E3B27);
+        text-align: left;
+    }
+
+    [data-theme="dark"] .tabla-usuarios tbody td[data-label]::before {
+        color: #DDB9AE;
+    }
+
+    /* Nombre de usuario */
+
+    .tabla-usuarios tbody td.nombre-usuario {
+        display: block;
+        text-align: left;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 0 0 8px !important;
+    }
+
+    /* Contenedor de acciones */
+
+    .tabla-usuarios tbody td.col-acciones,
+    [data-theme="dark"] .tabla-usuarios tbody td.col-acciones {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 12px 0 0 !important;
+        border-top: 1px dashed #E8DFC8 !important;
+    }
+
+    [data-theme="dark"] .tabla-usuarios tbody td.col-acciones {
+        border-top: 1px dashed rgba(255, 170, 140, 0.25) !important;
+    }
+
+    .tabla-usuarios .col-acciones form {
+        margin: 0;
+    }
+
+    /* Botones */
+
+    .btn-tabla {
+        padding: 10px 18px;
+        font-size: 13px;
+        margin-left: 0;
+    }
+
+    /* Encabezado */
+
+    .encabezado-botones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Paginación móvil */
+
+    .paginacion-mismary {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 15px;
+    }
+
+    .paginacion-info {
+        width: 100%;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .paginacion-controles {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .pagina-numero,
+    .pagina-flecha {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 4px;
+        border-radius: 10px;
+        background: #F5EFE3;
+        color: #9E3B27;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .pagina-numero.activa {
+        background: #9E3B27;
+        color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .pagina-numero,
+    [data-theme="dark"] .pagina-flecha {
+        background: rgba(255, 170, 140, 0.15);
+        color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .pagina-numero.activa {
+        background: #FF6B35;
+        color: #FFFFFF;
+    }
+}
+
+
+
     /* ===== PALETA Y BASE (igual que el home) ===== */
 
     :root {
@@ -353,6 +537,146 @@ Usuarios | MisMary
         }
     }
 
+
+/* ==========================================
+   USUARIOS - MODO OSCURO
+========================================== */
+
+[data-theme="dark"] .wrap-mismary .encabezado h1 {
+    color: #FF9255 !important;
+}
+
+[data-theme="dark"] .wrap-mismary .encabezado p {
+    color: #D8CECA !important;
+    font-size: 15px;
+}
+
+[data-theme="dark"] .wrap-mismary .encabezado-botones .btn-secundario {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .wrap-mismary .encabezado-botones .btn-secundario:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+[data-theme="dark"] .wrap-mismary .resultados-barra h2 {
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .wrap-mismary .sin-usuarios {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #D8CECA !important;
+    box-shadow: none !important;
+}
+
+.sin-usuarios-oscuro {
+    display: none;
+}
+
+[data-theme="dark"] .sin-usuarios-claro {
+    display: none;
+}
+
+[data-theme="dark"] .sin-usuarios-oscuro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+[data-theme="dark"] .sin-usuarios-icono {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #3D2D25;
+    color: #FF9255;
+}
+
+[data-theme="dark"] .sin-usuarios-icono svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[data-theme="dark"] .sin-usuarios-oscuro strong {
+    color: #FFFFFF;
+    font-size: 18px;
+}
+
+[data-theme="dark"] .sin-usuarios-oscuro p {
+    margin: 0;
+    color: #D8CECA;
+    font-size: 15px;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-usuarios thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-usuarios tbody td {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-usuarios tbody tr,
+[data-theme="dark"] .wrap-mismary .tabla-usuarios tbody tr:hover {
+    background: #241E1C !important;
+}
+
+[data-theme="dark"] .wrap-mismary .chip-mismary,
+[data-theme="dark"] .wrap-mismary .chip-rol {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-usuarios .btn-outline {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+[data-theme="dark"] .wrap-mismary .tabla-usuarios .btn-outline:hover {
+    background: #403028 !important;
+}
+
+@media (max-width: 700px) {
+    [data-theme="dark"] .wrap-mismary .tabla-caja {
+        background: transparent !important;
+        border: 0 !important;
+    }
+
+    [data-theme="dark"] .wrap-mismary .tabla-usuarios tbody tr,
+    [data-theme="dark"] .wrap-mismary .tabla-usuarios tbody tr:hover {
+        background: #241E1C !important;
+        border: 1px solid #60504B !important;
+        box-shadow: none !important;
+    }
+
+    [data-theme="dark"] .wrap-mismary .tabla-usuarios tbody td[data-label]::before {
+        color: #D8CECA !important;
+    }
+}
+
 </style>
 
 
@@ -405,11 +729,15 @@ Usuarios | MisMary
                         <tr>
                             <td class="nombre-usuario">{{ usuario.username }}</td>
 
-                            <td>{{ usuario.first_name }} {{ usuario.last_name }}</td>
+                            <td data-label="Nombre">
+                                {{ usuario.first_name }} {{ usuario.last_name }}
+                            </td>
 
-                            <td>{{ usuario.email|default:"No registrado" }}</td>
+                            <td data-label="Correo">
+                                {{ usuario.email|default:"No registrado" }}
+                            </td>
 
-                            <td>
+                            <td data-label="Rol">
                                 {% for grupo in usuario.groups.all %}
                                     <span class="chip-rol">{{ grupo.name }}</span>
                                 {% empty %}
@@ -444,7 +772,17 @@ Usuarios | MisMary
 
     {% else %}
         <div class="sin-usuarios">
-            Todavía no hay usuarios registrados.
+            <span class="sin-usuarios-claro">Todavía no hay usuarios registrados.</span>
+            <div class="sin-usuarios-oscuro">
+                <span class="sin-usuarios-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="7" r="3"/>
+                        <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-4-5.7"/>
+                    </svg>
+                </span>
+                <strong>No hay usuarios registrados</strong>
+                <p>Todavía no se han registrado usuarios en el sistema.</p>
+            </div>
         </div>
     {% endif %}
 

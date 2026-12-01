@@ -543,58 +543,150 @@
 
     @media (max-width: 520px) { .stk-lista { display: none; } }
 /* ==========================================
-   MODO OSCURO - FILTRO DE REPORTES
-   ========================================== */
+   MODO OSCURO - REPORTES
+========================================== */
 
-[data-theme="dark"] .filtro {
-    background: rgba(74, 13, 20, 0.88);
-    border: 1px solid rgba(255, 190, 170, 0.18);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+@media screen {
+    html[data-theme="dark"] .wrap-mismary .encabezado h1 {
+        color: #FF9255 !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .encabezado p {
+        color: #D8CECA !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .filtro,
+    html[data-theme="dark"] .wrap-mismary .stat,
+    html[data-theme="dark"] .wrap-mismary .tabla-caja,
+    html[data-theme="dark"] .wrap-mismary .aviso {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .stat:hover {
+        background: #241E1C !important;
+        border-color: #60504B !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .filtro label,
+    html[data-theme="dark"] .wrap-mismary .resultados-barra h2,
+    html[data-theme="dark"] .wrap-mismary .aviso strong {
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .filtro input[type="date"] {
+        background: #302724 !important;
+        border: 1px solid #60504B !important;
+        color: #FFFFFF !important;
+        color-scheme: dark;
+        font-size: 16px;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .filtro input[type="date"]:focus {
+        border-color: #FF8955 !important;
+        box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15) !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .atajos {
+        color: #D8CECA !important;
+        border-top-color: #51423D !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .atajo,
+    html[data-theme="dark"] .wrap-mismary .pestana,
+    html[data-theme="dark"] .wrap-mismary .btn-secundario,
+    html[data-theme="dark"] .wrap-mismary .btn-mini:not(.btn-mini-peligro),
+    html[data-theme="dark"] .wrap-mismary .chip-mismary {
+        background: #302724 !important;
+        border-color: #60504B !important;
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .atajo:hover,
+    html[data-theme="dark"] .wrap-mismary .pestana:not(.activa):hover,
+    html[data-theme="dark"] .wrap-mismary .btn-secundario:hover,
+    html[data-theme="dark"] .wrap-mismary .btn-mini:not(.btn-mini-peligro):hover {
+        background: #403028 !important;
+        border-color: #60504B !important;
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .pestana.activa,
+    html[data-theme="dark"] .wrap-mismary .btn-mismary:not(.btn-secundario) {
+        background: #FF6B35 !important;
+        border-color: transparent !important;
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .pestana.activa:hover,
+    html[data-theme="dark"] .wrap-mismary .btn-mismary:not(.btn-secundario):hover {
+        background: #E85A26 !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .stat .etiqueta,
+    html[data-theme="dark"] .wrap-mismary .stat .nota,
+    html[data-theme="dark"] .wrap-mismary .stat .descripcion,
+    html[data-theme="dark"] .wrap-mismary .sin-registros {
+        color: #D8CECA !important;
+        opacity: 1 !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .stat .valor {
+        color: #FFFFFF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .stat-positivo .valor,
+    html[data-theme="dark"] .wrap-mismary .monto-positivo {
+        color: #81C995 !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .stat-negativo .valor,
+    html[data-theme="dark"] .wrap-mismary .monto-negativo {
+        color: #FFB5AF !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-reporte thead th,
+    html[data-theme="dark"] .wrap-mismary .tabla-reporte tfoot td {
+        background: #3D2D25 !important;
+        color: #FFFFFF !important;
+        border-color: #60504B !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-reporte tbody td {
+        background: #241E1C !important;
+        border-color: #51423D !important;
+        color: #FFFFFF;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .tabla-reporte tbody tr:hover td {
+        background: #302724 !important;
+    }
+
+    html[data-theme="dark"] .wrap-mismary .link-fila {
+        color: #FFAA80 !important;
+    }
 }
 
-[data-theme="dark"] .filtro label {
-    color: #F8EAE4;
-}
+/* ==========================================
+   DESCRIPCIONES DE TARJETAS - MODO NOCHE
+========================================== */
 
-[data-theme="dark"] .filtro input[type="date"] {
-    background: #2E0508;
-    color: #F8EAE4;
-    border: 1px solid rgba(255, 190, 170, 0.20);
-    color-scheme: dark;
-}
+@media screen {
 
-[data-theme="dark"] .filtro input[type="date"]:focus {
-    border-color: #FF6B35;
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
-}
+    html[data-theme="dark"] .resumen .stat .nota,
+    html[data-theme="dark"] .resumen .stat .descripcion {
+        color: #FFFFFF !important;
+        font-size: 15px !important;
+        font-weight: 500 !important;
+        line-height: 1.6 !important;
+        opacity: 1 !important;
+        display: block;
+        margin-top: 8px;
+    }
 
-[data-theme="dark"] .atajos {
-    color: #D9BDB4;
-    border-top-color: rgba(255, 190, 170, 0.18);
-}
-
-[data-theme="dark"] .atajo {
-    background: rgba(255, 190, 170, 0.08);
-    border-color: rgba(255, 190, 170, 0.18);
-    color: #F8EAE4;
-}
-
-[data-theme="dark"] .atajo:hover {
-    background: rgba(255, 107, 53, 0.15);
-    border-color: #FF6B35;
-    color: #FFB17F;
-}
-
-[data-theme="dark"] .btn-secundario {
-    background: rgba(255, 190, 170, 0.08);
-    color: #F8EAE4;
-    border-color: rgba(255, 190, 170, 0.20);
-}
-
-[data-theme="dark"] .btn-secundario:hover {
-    background: rgba(255, 107, 53, 0.15);
-    border-color: #FF6B35;
-    color: #FFB17F;
 }
 </style>
 

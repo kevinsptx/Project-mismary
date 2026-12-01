@@ -342,6 +342,164 @@
 [data-theme="dark"] .pagina-puntos {
     color: #FF9255 !important;
 }
+
+/* ==========================================
+   DEUDAS PENDIENTES - MODO OSCURO
+========================================== */
+
+/* Título y descripción */
+
+html[data-theme="dark"] .encabezado-pendientes h1 {
+    color: #FF9255 !important;
+}
+
+html[data-theme="dark"] .encabezado-pendientes p {
+    color: #E8E0DC !important;
+    font-size: 15px;
+}
+
+/* Contenedor de la tabla */
+
+html[data-theme="dark"] body .wrap-mismary .tabla-caja {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+/* Encabezado de la tabla */
+
+html[data-theme="dark"] body .tabla-caja thead,
+html[data-theme="dark"] body .tabla-caja thead tr,
+html[data-theme="dark"] body .tabla-caja thead th {
+    background: #3D2D25 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+    font-size: 15px !important;
+}
+
+/* Filas de la tabla */
+
+html[data-theme="dark"] body .tabla-caja tbody tr,
+html[data-theme="dark"] body .tabla-caja tbody tr td,
+html[data-theme="dark"] body .tabla-caja tbody tr:first-child,
+html[data-theme="dark"] body .tabla-caja tbody tr:first-child td {
+    background: #241E1C !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+    font-size: 15px !important;
+}
+
+/* Filas alternadas */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:nth-child(even) td {
+    background: #2D2522 !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .tabla-caja tbody tr:hover,
+html[data-theme="dark"] body .tabla-caja tbody tr:hover td {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border-color: #51423D !important;
+}
+
+/* Nombre del cliente */
+
+html[data-theme="dark"] body .tabla-caja tbody td strong {
+    color: #FFFFFF !important;
+}
+
+/* Saldo pendiente */
+
+html[data-theme="dark"] body .tabla-caja tbody td.saldo,
+html[data-theme="dark"] body .tabla-caja tbody tr:hover td.saldo {
+    color: #FF9255 !important;
+    font-weight: 700;
+}
+
+/* Botón Registrar abono */
+
+html[data-theme="dark"] body .tabla-caja .btn-mismary:not(.btn-secundario) {
+    background: #FF6B35 !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .tabla-caja .btn-mismary:not(.btn-secundario):hover {
+    background: #E85A26 !important;
+}
+
+/* Botones Ver detalles y Volver a ventas */
+
+html[data-theme="dark"] body .btn-mismary.btn-secundario,
+html[data-theme="dark"] body .btn-volver {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] body .btn-mismary.btn-secundario:hover,
+html[data-theme="dark"] body .btn-volver:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Mensaje cuando no existen deudas */
+
+html[data-theme="dark"] body .mensaje-vacio {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #E8E0DC !important;
+}
+
+
+/* ==========================================
+   PAGINACIÓN
+========================================== */
+
+html[data-theme="dark"] body .paginacion-mismary {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Texto de los registros */
+
+html[data-theme="dark"] body .paginacion-info,
+html[data-theme="dark"] body .paginacion-info strong {
+    color: #FFFFFF !important;
+    font-size: 15px;
+}
+
+/* Números y flechas */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+}
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero:hover,
+html[data-theme="dark"] body .paginacion-mismary .pagina-flecha:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
+}
+
+/* Página seleccionada */
+
+html[data-theme="dark"] body .paginacion-mismary .pagina-numero.activa {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+    color: #FFFFFF !important;
+}
+
+
 </style>
 
 <div class="wrap-mismary">

@@ -337,10 +337,249 @@
                 height: 110px;
             }
         }
+        
+
+        /* ==========================================
+   BOTÓN CAMBIAR TEMA
+========================================== */
+
+.controles-login {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-tema {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F5EFE3;
+    border: 1px solid #E8DFC8;
+    color: #4A2C1B;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-tema:hover {
+    background: #FF6B35;
+    color: #FFFFFF;
+    border-color: #FF6B35;
+}
+
+.btn-tema:focus-visible {
+    outline: 2px solid #FF9255;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   LOGIN - MODO OSCURO
+========================================== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Fondo principal */
+
+html[data-theme="dark"] body {
+    color: #FFFFFF;
+    background-color: #1D1918;
+    background-image:
+        linear-gradient(
+            rgba(29, 25, 24, 0.65),
+            rgba(29, 25, 24, 0.65)
+        ),
+        url("{% static 'login.png' %}");
+}
+
+/* Cuadro principal */
+
+html[data-theme="dark"] .cuadro {
+    background: #241E1C;
+    border: 1px solid #60504B;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Barra superior */
+
+html[data-theme="dark"] .cuadro-barra {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .cuadro-barra .estado {
+    color: #FF9255;
+}
+
+/* Título */
+
+html[data-theme="dark"] .encabezado h1 {
+    color: #FF9255;
+}
+
+/* Subtítulo */
+
+html[data-theme="dark"] .encabezado p {
+    color: #E8E0DC;
+}
+
+/* Etiquetas */
+
+html[data-theme="dark"] .campo label {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Campos del formulario */
+
+html[data-theme="dark"] .campo input {
+    background: #302724;
+    border: 1px solid #60504B;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .campo input::placeholder {
+    color: #C4B8B2;
+}
+
+html[data-theme="dark"] .campo input:focus {
+    border-color: #FF9255;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+}
+
+/* Logo */
+
+html[data-theme="dark"] .logo {
+    border-color: #60504B;
+}
+
+/* Bolitas animadas */
+
+html[data-theme="dark"] .gatos svg {
+    color: #60504B;
+    opacity: 0.20;
+}
+
+html[data-theme="dark"] .gatos svg:nth-child(4),
+html[data-theme="dark"] .gatos svg:nth-child(5) {
+    color: #FF6B35;
+    opacity: 0.15;
+}
+
+/* Botón cambiar tema */
+
+html[data-theme="dark"] .btn-tema {
+    background: #302724;
+    border-color: #60504B;
+    color: #FF9255;
+}
+
+html[data-theme="dark"] .btn-tema:hover {
+    background: #FF6B35;
+    color: #FFFFFF;
+}
+
+/* Botón iniciar sesión */
+
+html[data-theme="dark"] .btn-mismary {
+    background: #FF6B35;
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .btn-mismary:hover {
+    background: #E85A26;
+}
+
+/* Mensaje de error */
+
+html[data-theme="dark"] .mensaje-error {
+    background: #382525;
+    border-color: #80504B;
+    color: #FFB5AF;
+}
+
+/* ==========================================
+   TEXTOS - MODO CLARO
+========================================== */
+
+html:not([data-theme="dark"]) .encabezado h1,
+html:not([data-theme="dark"]) .encabezado p,
+html:not([data-theme="dark"]) .campo label,
+html:not([data-theme="dark"]) .campo input {
+    color: #000000;
+}
+
+html:not([data-theme="dark"]) .campo label {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+html:not([data-theme="dark"]) .campo input::placeholder {
+    color: #686868;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .controles-login {
+        gap: 8px;
+    }
+
+    .cuadro-barra .estado {
+        font-size: 9px;
+    }
+
+    .btn-tema {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   FONDO DEL LOGIN - MODO CLARO
+========================================== */
+
+html:not([data-theme="dark"]) body {
+    background: radial-gradient(
+        ellipse at top left,
+        #F5DFBF,
+        #F8F1E7 50%,
+        #E8D4BD
+    ) !important;
+}
+
+/* ==========================================
+   FONDO DEL LOGIN - MODO OSCURO
+========================================== */
+
+html[data-theme="dark"] body {
+    background: radial-gradient(
+        ellipse at top left,
+        #3D2D25,
+        #1D1918 50%,
+        #241E1C
+    ) !important;
+}
 
     </style>
 
 </head>
+
+<script>
+    (function () {
+        const tema = localStorage.getItem("tema") || "light";
+
+        document.documentElement.setAttribute("data-theme", tema);
+    })();
+</script>
 
 <body>
 
@@ -362,9 +601,22 @@
     <div class="cuadro">
 
     <div class="cuadro-barra">
-        <span class="marca">MisMary</span>
+    <span class="marca">MisMary</span>
+
+    <div class="controles-login">
         <span class="estado">Acceso al sistema</span>
+
+        <button
+            type="button"
+            id="btn-tema"
+            class="btn-tema"
+            title="Cambiar tema"
+            aria-label="Cambiar tema"
+        >
+            ☾
+        </button>
     </div>
+</div>
 
     <!-- BOLITAS (dentro del cuadro) -->
 
@@ -447,6 +699,46 @@
     </div>
 
     </div><!-- /cuadro -->
+
+    <script>
+    const botonTema = document.getElementById("btn-tema");
+    const html = document.documentElement;
+
+    function aplicarTema(tema) {
+
+        html.setAttribute("data-theme", tema);
+
+        localStorage.setItem("tema", tema);
+
+        if (tema === "dark") {
+
+            botonTema.textContent = "☀";
+            botonTema.title = "Activar modo claro";
+            botonTema.setAttribute("aria-label", "Activar modo claro");
+
+        } else {
+
+            botonTema.textContent = "☾";
+            botonTema.title = "Activar modo oscuro";
+            botonTema.setAttribute("aria-label", "Activar modo oscuro");
+
+        }
+    }
+
+    const temaGuardado = localStorage.getItem("tema") || "light";
+
+    aplicarTema(temaGuardado);
+
+    botonTema.addEventListener("click", function () {
+
+        const temaActual = html.getAttribute("data-theme");
+
+        const nuevoTema = temaActual === "dark" ? "light" : "dark";
+
+        aplicarTema(nuevoTema);
+
+    });
+</script>
 
 </body>
 

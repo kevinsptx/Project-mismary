@@ -9,7 +9,7 @@ Permisos del Grupo | MisMary
 
 <style>
 
-    /* ===== PALETA Y BASE ===== */
+    /* ===== PALETA DE COLORES ===== */
 
     :root {
         --cafe-tostado: #4A2C1B;
@@ -42,7 +42,7 @@ Permisos del Grupo | MisMary
         box-sizing: border-box;
     }
 
-    /* ENCABEZADO */
+    /* ===== ENCABEZADO ===== */
 
     .encabezado {
         display: flex;
@@ -66,7 +66,7 @@ Permisos del Grupo | MisMary
         color: var(--terracota);
     }
 
-    /* BOTONES */
+    /* ===== BOTONES ===== */
 
     .btn-mismary {
         display: inline-flex;
@@ -74,7 +74,7 @@ Permisos del Grupo | MisMary
         justify-content: center;
         gap: 6px;
         background: var(--naranja);
-        color: #FFF;
+        color: #FFFFFF;
         text-decoration: none;
         padding: 11px 22px;
         border-radius: 999px;
@@ -89,7 +89,7 @@ Permisos del Grupo | MisMary
 
     .btn-mismary:hover {
         background: var(--terracota);
-        color: white;
+        color: #FFFFFF;
     }
 
     .btn-secundario {
@@ -106,24 +106,52 @@ Permisos del Grupo | MisMary
 
     .botones {
         display: flex;
+        justify-content: flex-end;
         gap: 10px;
         margin-top: 26px;
         flex-wrap: wrap;
     }
 
-    /* BLOQUES DE PERMISOS */
+    /* ===== INFORMACIÓN DE PERMISOS ===== */
+
+    .info-permisos {
+        background: var(--arena-suave);
+        border: 1px solid var(--arena);
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .info-permisos strong {
+        color: var(--terracota);
+    }
+
+    /* ===== DISTRIBUCIÓN DE TARJETAS ===== */
+
+    .permisos-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+    }
+
+    /* ===== TARJETAS DE PERMISOS ===== */
 
     .permiso-modelo {
         background: var(--blanco);
         border: 1px solid var(--arena);
-        border-radius: 24px;
-        padding: 22px 26px;
-        margin-bottom: 16px;
+        border-radius: 18px;
+        padding: 18px 20px;
+        margin: 0;
         box-shadow: var(--sombra-suave);
     }
 
     .permiso-modelo h3 {
         margin: 0 0 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--arena);
         font-size: 17px;
         font-weight: 700;
         color: var(--terracota);
@@ -132,37 +160,38 @@ Permisos del Grupo | MisMary
 
     .permisos-lista {
         display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-direction: column;
+        gap: 0;
     }
 
+    /* ===== FILAS DE PERMISOS ===== */
+
     .permiso-checkbox {
-        display: inline-flex;
+        display: flex;
+        flex-direction: row-reverse;
         align-items: center;
-        gap: 8px;
-        padding: 9px 15px;
-        background: var(--arena-suave);
-        border: 1px solid var(--arena);
-        border-radius: 999px;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 8px;
         font-size: 13px;
         font-weight: 600;
         color: var(--cafe-tostado);
         cursor: pointer;
-        transition: border-color 0.2s ease, background 0.2s ease;
+        transition: background 0.2s ease;
     }
 
     .permiso-checkbox:hover {
-        border-color: var(--terracota);
-        background: var(--blanco);
+        background: var(--arena-suave);
     }
 
-    .permiso-checkbox input[type="checkbox"] {
-        width: 16px;
-        height: 16px;
-        margin: 0;
-        accent-color: var(--naranja);
-        cursor: pointer;
-        flex-shrink: 0;
+    .permiso-texto {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
     }
 
     .permiso-descripcion {
@@ -173,14 +202,55 @@ Permisos del Grupo | MisMary
         margin-top: 2px;
     }
 
-    .permiso-texto {
-        display: flex;
-        flex-direction: column;
+    /* ===== INTERRUPTORES DE PERMISOS ===== */
+
+    .permiso-checkbox input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        position: relative;
+        width: 38px;
+        height: 22px;
+        margin: 0;
+        border: 1px solid #C9C1B5;
+        border-radius: 20px;
+        background: #DED9D0;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.2s ease;
     }
 
-    /* SIN PERMISOS */
+    .permiso-checkbox input[type="checkbox"]::before {
+        content: "";
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        top: 2px;
+        left: 2px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        transition: transform 0.2s ease;
+    }
+
+    /* Interruptor activado */
+
+    .permiso-checkbox input[type="checkbox"]:checked {
+        background: var(--naranja);
+        border-color: var(--naranja);
+    }
+
+    .permiso-checkbox input[type="checkbox"]:checked::before {
+        transform: translateX(16px);
+    }
+
+    .permiso-checkbox input[type="checkbox"]:focus-visible {
+        outline: 2px solid var(--naranja);
+        outline-offset: 3px;
+    }
+
+    /* ===== CUANDO NO EXISTEN PERMISOS ===== */
 
     .sin-permisos {
+        grid-column: 1 / -1;
         padding: 40px 20px;
         text-align: center;
         color: #6C5243;
@@ -190,35 +260,9 @@ Permisos del Grupo | MisMary
         border-radius: 24px;
     }
 
-    /* RESPONSIVO */
-
-    @media (max-width: 700px) {
-        .encabezado {
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .permiso-modelo {
-            padding: 18px;
-        }
-
-        .botones {
-            flex-direction: column;
-        }
-
-        .botones .btn-mismary {
-            width: 100%;
-        }
-
-        .permiso-checkbox {
-            width: 100%;
-            border-radius: 14px;
-        }
-    }
-
     /* ==========================================
        MODO OSCURO
-       ========================================== */
+    ========================================== */
 
     [data-theme="dark"] .wrap-mismary {
         background: transparent !important;
@@ -251,17 +295,16 @@ Permisos del Grupo | MisMary
 
     [data-theme="dark"] .permiso-modelo h3 {
         color: #FF9255 !important;
+        border-color: rgba(255, 170, 140, 0.20);
     }
 
     [data-theme="dark"] .permiso-checkbox {
-        background: rgba(255, 255, 255, 0.06) !important;
-        border-color: rgba(255, 170, 140, 0.20) !important;
+        background: transparent !important;
         color: #FFE2D2 !important;
     }
 
     [data-theme="dark"] .permiso-checkbox:hover {
-        background: rgba(255, 107, 53, 0.13) !important;
-        border-color: #FF9255 !important;
+        background: rgba(255, 107, 53, 0.10) !important;
     }
 
     [data-theme="dark"] .permiso-descripcion {
@@ -285,206 +328,404 @@ Permisos del Grupo | MisMary
         color: #FFFFFF !important;
         border-color: #FF9255 !important;
     }
+
+    /* ==========================================
+       DISEÑO RESPONSIVO PARA CELULARES
+    ========================================== */
+
+    @media (max-width: 700px) {
+
+        .encabezado {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .permisos-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .permiso-modelo {
+            padding: 16px;
+        }
+
+        .permiso-checkbox {
+            width: 100%;
+        }
+
+        .botones {
+            flex-direction: column;
+        }
+
+        .botones .btn-mismary {
+            width: 100%;
+        }
+    }
+
+
+/* ==========================================
+   PERMISOS - NUEVO MODO NOCHE
+========================================== */
+
+html[data-theme="dark"] .wrap-mismary {
+    background: transparent !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Encabezado */
+
+html[data-theme="dark"] .encabezado h1 {
+    color: #FFFFFF !important;
+    font-size: 30px;
+}
+
+html[data-theme="dark"] .encabezado p {
+    color: #E8E0DC !important;
+    font-size: 16px;
+}
+
+
+/* Explicación de permisos */
+
+html[data-theme="dark"] .wrap-mismary .info-permisos {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html[data-theme="dark"] .info-permisos strong {
+    color: #FF8955 !important;
+}
+
+
+/* Tarjetas de permisos */
+
+html[data-theme="dark"] .wrap-mismary .permiso-modelo {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .wrap-mismary .permiso-modelo h3 {
+    color: #FFFFFF !important;
+    font-size: 19px;
+    border-color: #60504B !important;
+}
+
+
+/* Opciones de permisos */
+
+html[data-theme="dark"] .wrap-mismary .permiso-checkbox {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .wrap-mismary .permiso-checkbox:hover {
+    background: #403028 !important;
+}
+
+html[data-theme="dark"] .permiso-texto {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .permiso-descripcion {
+    color: #E8E0DC !important;
+    font-size: 14px !important;
+    opacity: 1 !important;
+}
+
+
+/* Interruptores desactivados */
+
+html[data-theme="dark"] .permiso-checkbox input[type="checkbox"] {
+    background: #60504B !important;
+    border-color: #80706B !important;
+}
+
+
+/* Interruptores activados */
+
+html[data-theme="dark"] .permiso-checkbox input[type="checkbox"]:checked {
+    background: #FF6B35 !important;
+    border-color: #FF6B35 !important;
+}
+
+html[data-theme="dark"] .permiso-checkbox input[type="checkbox"]::before {
+    background: #FFFFFF !important;
+}
+
+
+/* Botón regresar */
+
+html[data-theme="dark"] .btn-secundario {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border-color: #60504B !important;
+}
+
+html[data-theme="dark"] .btn-secundario:hover {
+    background: #403028 !important;
+    border-color: #FF8955 !important;
+}
+
 </style>
 
 
 <div class="wrap-mismary">
 
-    <!-- ENCABEZADO -->
+    <!-- ===== ENCABEZADO ===== -->
 
     <div class="encabezado">
+
         <div>
-            <h1>Permisos: {{ grupo.name }} 💛</h1>
-<<<<<<< HEAD
-            <p>Selecciona las acciones que podrá realizar este grupo dentro del sistema.</p>
-=======
-            <p>Selecciona los permisos que tendrá este grupo dentro del sistema.</p>
->>>>>>> 03490f3 (Actualizar permisos en español)
+
+            <h1>
+                Permisos: {{ grupo.name }} 💛
+            </h1>
+
+            <p>
+                Selecciona las acciones que podrá realizar este grupo dentro del sistema.
+            </p>
+
         </div>
 
-        <a href="{% url 'list_grupos' %}" class="btn-mismary btn-secundario">
+        <a href="{% url 'list_grupos' %}"
+           class="btn-mismary btn-secundario">
+
             ← Regresar a grupos
+
         </a>
+
     </div>
 
-<<<<<<< HEAD
-    <!-- EXPLICACIÓN -->
+
+    <!-- ===== INFORMACIÓN DE PERMISOS ===== -->
 
     <div class="info-permisos">
-        <strong>¿Cómo funcionan los permisos?</strong><br>
-        Marca las casillas para autorizar las acciones que podrá realizar este grupo.
-        Puedes seleccionar una o varias opciones según las responsabilidades que tendrá.
+
+        <strong>¿Cómo funcionan los permisos?</strong>
+
+        <br>
+
+        Activa los interruptores para autorizar las acciones
+        que podrá realizar este grupo dentro del sistema.
+
         <br><br>
-        <strong>Registrar:</strong> permite agregar información nueva.<br>
-        <strong>Consultar:</strong> permite visualizar la información.<br>
-        <strong>Editar:</strong> permite modificar información existente.<br>
-        <strong>Eliminar:</strong> permite borrar registros del sistema.
+
+        <strong>Registrar:</strong>
+        permite agregar información nueva.
+
+        <br>
+
+        <strong>Consultar:</strong>
+        permite visualizar la información.
+
+        <br>
+
+        <strong>Editar:</strong>
+        permite modificar información existente.
+
+        <br>
+
+        <strong>Eliminar:</strong>
+        permite borrar registros del sistema.
+
     </div>
 
-    <!-- FORMULARIO -->
-=======
 
-    <!-- FORMULARIO DE PERMISOS -->
->>>>>>> 03490f3 (Actualizar permisos en español)
+    <!-- ===== FORMULARIO DE PERMISOS ===== -->
 
     <form method="POST">
+
         {% csrf_token %}
 
         {% regroup permisos by content_type.model as permisos_por_modelo %}
 
-        {% for bloque in permisos_por_modelo %}
 
-            <section class="permiso-modelo">
+        <div class="permisos-grid">
 
-<<<<<<< HEAD
-                <!-- NOMBRE DEL MÓDULO -->
-=======
-                <!-- NOMBRE DEL MODELO -->
->>>>>>> 03490f3 (Actualizar permisos en español)
+            {% for bloque in permisos_por_modelo %}
 
-                <h3>
-                    {% if bloque.grouper == "user" %}
-                        Usuarios
-                    {% elif bloque.grouper == "group" %}
-<<<<<<< HEAD
-                        Grupos y roles
-                    {% elif bloque.grouper == "producto" %}
-                        Productos
-                    {% elif bloque.grouper == "cliente" %}
-                        Clientes
-                    {% elif bloque.grouper == "venta" %}
-                        Ventas
-                    {% elif bloque.grouper == "proveedor" %}
-                        Proveedores
-                    {% elif bloque.grouper == "pedido" %}
-                        Pedidos
-                    {% elif bloque.grouper == "abono" %}
-                        Abonos
-                    {% elif bloque.grouper == "pago" %}
-                        Pagos
-                    {% elif bloque.grouper == "reembolso" %}
-                        Reembolsos
-                    {% elif bloque.grouper == "categoria" %}
-                        Categorías
-                    {% elif bloque.grouper == "devolucion" %}
-                        Devoluciones
-                    {% elif bloque.grouper == "perfil" %}
-                        Perfiles
-=======
-                        Grupos
-                    {% elif bloque.grouper == "cliente" %}
-                        Clientes
-                    {% elif bloque.grouper == "producto" %}
-                        Productos
-                    {% elif bloque.grouper == "categoria" %}
-                        Categorías
-                    {% elif bloque.grouper == "abono" %}
-                        Abonos
->>>>>>> 03490f3 (Actualizar permisos en español)
-                    {% else %}
-                        {{ bloque.grouper|title }}
-                    {% endif %}
-                </h3>
+                <section class="permiso-modelo">
 
-                <div class="permisos-lista">
+                    <!-- ===== NOMBRE DEL MÓDULO ===== -->
 
-                    {% for permiso in bloque.list %}
+                    <h3>
 
-                        <label class="permiso-checkbox">
+                        {% if bloque.grouper == "user" %}
 
-                            <input
-                                type="checkbox"
-                                name="permisos"
-                                value="{{ permiso.id }}"
-                                {% if permiso.id in permisos_asignados %}checked{% endif %}
-                            >
+                            Usuarios
 
-<<<<<<< HEAD
-                            <span class="permiso-texto">
+                        {% elif bloque.grouper == "group" %}
 
-                                {% if "add_" in permiso.codename %}
-                                    Registrar
-                                    <span class="permiso-descripcion">
-                                        Agregar información nueva
-                                    </span>
+                            Grupos y roles
 
-                                {% elif "change_" in permiso.codename %}
-                                    Editar
-                                    <span class="permiso-descripcion">
-                                        Modificar información existente
-                                    </span>
+                        {% elif bloque.grouper == "producto" %}
 
-                                {% elif "delete_" in permiso.codename %}
-                                    Eliminar
-                                    <span class="permiso-descripcion">
-                                        Borrar registros
-                                    </span>
+                            Productos
 
-                                {% elif "view_" in permiso.codename %}
-                                    Consultar
-                                    <span class="permiso-descripcion">
-                                        Visualizar información
-                                    </span>
+                        {% elif bloque.grouper == "cliente" %}
 
-                                {% else %}
-                                    {{ permiso.name }}
-                                    <span class="permiso-descripcion">
-                                        Permiso especial del sistema
-                                    </span>
-                                {% endif %}
+                            Clientes
 
-                            </span>
-=======
-                            <!-- TRADUCCIÓN DE PERMISOS -->
+                        {% elif bloque.grouper == "venta" %}
 
-                            {% with nombre=permiso.codename %}
-                                {% if "add_" in nombre %}
-                                    Agregar {{ permiso.content_type.model }}
-                                {% elif "change_" in nombre %}
-                                    Modificar {{ permiso.content_type.model }}
-                                {% elif "delete_" in nombre %}
-                                    Eliminar {{ permiso.content_type.model }}
-                                {% elif "view_" in nombre %}
-                                    Consultar {{ permiso.content_type.model }}
-                                {% else %}
-                                    {{ permiso.name }}
-                                {% endif %}
-                            {% endwith %}
->>>>>>> 03490f3 (Actualizar permisos en español)
+                            Ventas
 
-                        </label>
+                        {% elif bloque.grouper == "proveedor" %}
 
-                    {% endfor %}
+                            Proveedores
+
+                        {% elif bloque.grouper == "pedido" %}
+
+                            Pedidos
+
+                        {% elif bloque.grouper == "abono" %}
+
+                            Abonos
+
+                        {% elif bloque.grouper == "pago" %}
+
+                            Pagos
+
+                        {% elif bloque.grouper == "reembolso" %}
+
+                            Reembolsos
+
+                        {% elif bloque.grouper == "categoria" %}
+
+                            Categorías
+
+                        {% elif bloque.grouper == "devolucion" %}
+
+                            Devoluciones
+
+                        {% elif bloque.grouper == "perfil" %}
+
+                            Perfiles
+
+                        {% else %}
+
+                            {{ bloque.grouper|title }}
+
+                        {% endif %}
+
+                    </h3>
+
+
+                    <!-- ===== LISTADO DE PERMISOS ===== -->
+
+                    <div class="permisos-lista">
+
+                        {% for permiso in bloque.list %}
+
+                            <label class="permiso-checkbox">
+
+                                <input
+                                    type="checkbox"
+                                    name="permisos"
+                                    value="{{ permiso.id }}"
+                                    {% if permiso.id in permisos_asignados %}
+                                        checked
+                                    {% endif %}
+                                >
+
+
+                                <span class="permiso-texto">
+
+                                    {% if "add_" in permiso.codename %}
+
+                                        Registrar
+
+                                        <span class="permiso-descripcion">
+                                            Agregar información nueva
+                                        </span>
+
+
+                                    {% elif "change_" in permiso.codename %}
+
+                                        Editar
+
+                                        <span class="permiso-descripcion">
+                                            Modificar información existente
+                                        </span>
+
+
+                                    {% elif "delete_" in permiso.codename %}
+
+                                        Eliminar
+
+                                        <span class="permiso-descripcion">
+                                            Borrar registros
+                                        </span>
+
+
+                                    {% elif "view_" in permiso.codename %}
+
+                                        Consultar
+
+                                        <span class="permiso-descripcion">
+                                            Visualizar información
+                                        </span>
+
+
+                                    {% else %}
+
+                                        {{ permiso.name }}
+
+                                        <span class="permiso-descripcion">
+                                            Permiso especial del sistema
+                                        </span>
+
+                                    {% endif %}
+
+                                </span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+            {% empty %}
+
+                <div class="sin-permisos">
+
+                    No se encontraron permisos disponibles.
+
+                    Verifica que las aplicaciones estén registradas
+                    y que las migraciones se hayan ejecutado correctamente.
 
                 </div>
 
-            </section>
+            {% endfor %}
 
-        {% empty %}
-
-            <div class="sin-permisos">
-<<<<<<< HEAD
-                No se encontraron permisos disponibles.
-                Verifica que las aplicaciones estén registradas y que las migraciones se hayan ejecutado correctamente.
-=======
-                No se encontraron permisos de la aplicación.
-                Verifica INSTALLED_APPS y ejecuta las migraciones.
->>>>>>> 03490f3 (Actualizar permisos en español)
-            </div>
-
-        {% endfor %}
+        </div>
 
 
-        <!-- BOTONES -->
+        <!-- ===== BOTONES DEL FORMULARIO ===== -->
 
         <div class="botones">
 
-            <button type="submit" class="btn-mismary">
+            <button type="submit"
+                    class="btn-mismary">
+
                 Guardar permisos
+
             </button>
 
-            <a href="{% url 'list_grupos' %}" class="btn-mismary btn-secundario">
+
+            <a href="{% url 'list_grupos' %}"
+               class="btn-mismary btn-secundario">
+
                 Cancelar
+
             </a>
 
         </div>

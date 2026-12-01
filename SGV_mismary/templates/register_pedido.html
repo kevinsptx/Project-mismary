@@ -291,159 +291,131 @@ Registrar Pedido | MisMary
     }
 
 
-/* ==========================================
-   MODO OSCURO - REGISTRAR PEDIDO
-   Integración con el fondo de base.html
-   ========================================== */
-
-[data-theme="dark"] body {
+/* ===== MODO OSCURO - REGISTRAR PEDIDO ===== */
+html[data-theme="dark"] body {
     background-color: transparent !important;
-    color: #EBD2C9 !important;
+    color: #E8E0DC !important;
 }
-
-[data-theme="dark"] .wrap-mismary {
+html[data-theme="dark"] body .wrap-mismary {
     background: transparent !important;
 }
-
-/* Encabezado */
-[data-theme="dark"] .encabezado h1 {
+html[data-theme="dark"] body .wrap-mismary .encabezado h1 {
     color: #FF9255 !important;
 }
-
-[data-theme="dark"] .encabezado p {
-    color: #EBD2C9 !important;
+html[data-theme="dark"] body .wrap-mismary .encabezado p {
+    color: #E8E0DC !important;
+    font-size: 15px !important;
 }
-
-/* Tarjeta */
-[data-theme="dark"] .tarjeta {
-    background: rgba(104, 14, 22, 0.80) !important;
-    border: 1px solid rgba(255, 170, 140, 0.20) !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22) !important;
+html[data-theme="dark"] body .wrap-mismary .tarjeta,
+html[data-theme="dark"] body .wrap-mismary .tarjeta:hover {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
 }
-
-/* Etiquetas */
-[data-theme="dark"] label {
-    color: #FFF0E8 !important;
+html[data-theme="dark"] body .wrap-mismary #formPedido {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
-
-/* Campos y selectores */
-[data-theme="dark"] input,
-[data-theme="dark"] select {
-    background: #2E0508 !important;
-    border: 1px solid rgba(255, 170, 140, 0.25) !important;
-    color: #F8EAE4 !important;
+html[data-theme="dark"] body #formPedido label {
+    color: #FFFFFF !important;
+    font-size: 15px !important;
 }
-
-[data-theme="dark"] input::placeholder {
-    color: #C9A9A0 !important;
+html[data-theme="dark"] body .contenido #formPedido input:not([type="hidden"]),
+html[data-theme="dark"] body .contenido #formPedido select {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    color-scheme: dark;
+    box-shadow: none !important;
+    min-width: 0;
+}
+html[data-theme="dark"] body #formPedido input::placeholder {
+    color: #C5B8B2 !important;
     opacity: 1;
 }
-
-[data-theme="dark"] input:focus,
-[data-theme="dark"] select:focus {
+html[data-theme="dark"] body .contenido #formPedido input:focus,
+html[data-theme="dark"] body .contenido #formPedido select:focus {
     border-color: #FF9255 !important;
     outline: none !important;
-    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15) !important;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.15) !important;
 }
-
-[data-theme="dark"] select option {
-    background: #2E0508 !important;
-    color: #F8EAE4 !important;
+html[data-theme="dark"] body .contenido #formPedido select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-position: right 14px center !important;
+    background-repeat: no-repeat !important;
+    background-size: 15px 15px !important;
+    padding-right: 36px !important;
 }
-
-/* Enlace nuevo proveedor */
-[data-theme="dark"] .enlace-nuevo {
+html[data-theme="dark"] body #formPedido select option {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+}
+html[data-theme="dark"] body #formPedido .enlace-nuevo,
+html[data-theme="dark"] body #formPedido .aviso-sin-proveedores a,
+html[data-theme="dark"] body #formPedido .fila-encabezado {
     color: #FF9255 !important;
 }
-
-[data-theme="dark"] .enlace-nuevo:hover {
-    color: #FFB17F !important;
+html[data-theme="dark"] body #formPedido .aviso-sin-proveedores {
+    background: #302724 !important;
+    border: 1px dashed #60504B !important;
+    color: #E8E0DC !important;
 }
-
-/* Aviso sin proveedores */
-[data-theme="dark"] .aviso-sin-proveedores {
-    background: rgba(46, 5, 8, 0.75) !important;
-    border: 1px dashed rgba(255, 170, 140, 0.35) !important;
-    color: #EBD2C9 !important;
+html[data-theme="dark"] body #formPedido .filas-productos {
+    background: #1D1918 !important;
+    border: 1px solid #60504B !important;
+    box-shadow: none !important;
 }
-
-[data-theme="dark"] .aviso-sin-proveedores a {
-    color: #FF9255 !important;
-}
-
-/* Encabezados de productos */
-[data-theme="dark"] .fila-encabezado {
-    color: #FF9255 !important;
-}
-
-/* Contenedor de productos */
-[data-theme="dark"] .filas-productos {
-    background: rgba(46, 5, 8, 0.65) !important;
-    border: 1px solid rgba(255, 170, 140, 0.20) !important;
-}
-
-/* Filas de productos, incluidas las agregadas con JavaScript */
-[data-theme="dark"] .fila-item {
-    background: rgba(104, 14, 22, 0.45) !important;
-    border: 1px solid rgba(255, 170, 140, 0.12) !important;
+html[data-theme="dark"] body #formPedido .fila-item,
+html[data-theme="dark"] body #formPedido .fila-item:hover {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
     border-radius: 12px;
     padding: 8px;
+    box-shadow: none !important;
 }
-
-/* Botón quitar producto */
-[data-theme="dark"] .btn-quitar {
-    background: rgba(179, 38, 53, 0.20) !important;
-    color: #FFB5A8 !important;
-    border: 1px solid rgba(255, 120, 110, 0.40) !important;
+html[data-theme="dark"] body #formPedido .btn-quitar {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFB5AF !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
 }
-
-[data-theme="dark"] .btn-quitar:hover {
-    background: #B32635 !important;
+html[data-theme="dark"] body #formPedido .btn-quitar:hover {
+    background: #403028 !important;
+    color: #FFB5AF !important;
+}
+html[data-theme="dark"] body #formPedido .btn-agregar,
+html[data-theme="dark"] body #formPedido .btn-secundario {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
     color: #FFFFFF !important;
 }
-
-/* Botón agregar producto */
-[data-theme="dark"] .btn-agregar {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 190, 170, 0.25) !important;
-    color: #F8EAE4 !important;
+html[data-theme="dark"] body #formPedido .btn-agregar:hover,
+html[data-theme="dark"] body #formPedido .btn-secundario:hover {
+    background: #403028 !important;
+    border-color: #60504B !important;
 }
-
-[data-theme="dark"] .btn-agregar:hover {
-    background: rgba(255, 107, 53, 0.15) !important;
-    border-color: #FF9255 !important;
-    color: #FFB17F !important;
-}
-
-/* Botón guardar */
-[data-theme="dark"] .btn-mismary:not(.btn-secundario) {
+html[data-theme="dark"] body #formPedido .btn-mismary:not(.btn-secundario) {
     background: #FF6B35 !important;
     color: #FFFFFF !important;
+    border-color: transparent !important;
 }
-
-[data-theme="dark"] .btn-mismary:not(.btn-secundario):hover {
+html[data-theme="dark"] body #formPedido .btn-mismary:not(.btn-secundario):hover {
     background: #E85A26 !important;
 }
-
-/* Botón volver */
-[data-theme="dark"] .btn-secundario {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #F8EAE4 !important;
-    border: 1px solid rgba(255, 190, 170, 0.25) !important;
+html[data-theme="dark"] body #formPedido .btn-mismary:disabled {
+    background: #60504B !important;
+    color: #E8E0DC !important;
+    opacity: .6 !important;
 }
 
-[data-theme="dark"] .btn-secundario:hover {
-    background: rgba(255, 107, 53, 0.15) !important;
-    border-color: #FF9255 !important;
-    color: #FFB17F !important;
-}
-
-/* Botón guardar deshabilitado */
-[data-theme="dark"] .btn-mismary:disabled {
-    background: #75423A !important;
-    color: #D8BDB4 !important;
-    opacity: 0.6 !important;
-}
 </style>
 
 

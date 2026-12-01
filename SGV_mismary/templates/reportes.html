@@ -8,6 +8,14 @@ Reportes | MisMary
 
 <style>
 
+    /* ===== SUBTÍTULO DE REPORTES EN MODO OSCURO ===== */
+
+[data-theme="dark"] .subtitulo-reportes {
+    color: #F5D5C5 !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
+
     /* ===== PALETA Y BASE (igual que productos y ventas) ===== */
 
     :root {
@@ -214,6 +222,174 @@ Reportes | MisMary
     border-color: rgba(255, 170, 140, 0.18);
 }
 
+/* ==========================================
+   REPORTES - NUEVO MODO NOCHE
+========================================== */
+
+
+/* Contenedores generales */
+
+[data-theme="dark"] .wrap-mismary,
+[data-theme="dark"] .tarjetas {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Título principal */
+
+[data-theme="dark"] .encabezado h1 {
+    color: #FFFFFF !important;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* Subtítulo principal */
+
+[data-theme="dark"] .encabezado p {
+    color: #E8E0DC !important;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+
+/* Tarjetas de reportes */
+
+[data-theme="dark"] .wrap-mismary .tarjeta {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+
+/* Efecto al pasar el cursor */
+
+[data-theme="dark"] .wrap-mismary .tarjeta:hover {
+    background: #302724 !important;
+    border-color: #FF8955 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+
+/* Títulos de las tarjetas */
+
+[data-theme="dark"] .tarjeta h3 {
+    color: #FFFFFF !important;
+    font-size: 20px !important;
+    font-weight: 700;
+}
+
+
+/* Descripciones de las tarjetas */
+
+[data-theme="dark"] .tarjeta p {
+    color: #E8E0DC !important;
+    font-size: 16px !important;
+    font-weight: 400;
+    line-height: 1.6;
+    opacity: 1 !important;
+}
+
+
+/* Fondo de los iconos */
+
+[data-theme="dark"] .tarjeta-icono {
+    background: #3D2D25 !important;
+    border: 1px solid #60504B !important;
+}
+
+
+/* Iconos */
+
+[data-theme="dark"] .tarjeta-icono svg {
+    stroke: #FF8955 !important;
+}
+
+
+/* Iconos al pasar el cursor */
+
+[data-theme="dark"] .tarjeta:hover .tarjeta-icono {
+    background: #49352B !important;
+    border-color: #FF8955 !important;
+}
+
+[data-theme="dark"] .tarjeta:hover .tarjeta-icono svg {
+    stroke: #FFA77D !important;
+}
+
+
+/* Botones principales */
+
+[data-theme="dark"] .tarjeta .btn-mismary {
+    background: #FF6B35 !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    border: 1px solid transparent !important;
+}
+
+
+/* Efecto de los botones */
+
+[data-theme="dark"] .tarjeta .btn-mismary:hover {
+    background: #E85A26 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Botón descargar reporte */
+
+[data-theme="dark"] .tarjeta .btn-secundario {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+
+/* Efecto del botón descargar */
+
+[data-theme="dark"] .tarjeta .btn-secundario:hover {
+    background: #403028 !important;
+    border-color: #FF8955 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    [data-theme="dark"] .encabezado h1 {
+        font-size: 25px;
+    }
+
+    [data-theme="dark"] .encabezado p {
+        font-size: 15px;
+    }
+
+    [data-theme="dark"] .tarjeta h3 {
+        font-size: 19px !important;
+    }
+
+    [data-theme="dark"] .tarjeta p {
+        font-size: 15px !important;
+    }
+
+    [data-theme="dark"] .tarjeta .btn-mismary {
+        font-size: 14px !important;
+    }
+
+}
+
 </style>
 
 
@@ -222,7 +398,9 @@ Reportes | MisMary
     <!-- ENCABEZADO -->
     <div class="encabezado">
         <h1>Reportes <span class="nav-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 20.5 L20.4 20.3"/><path d="M7.2 19.8 L7.3 13"/><path d="M12 19.8 L11.9 5.6"/><path d="M16.8 19.8 L16.9 10.2"/></svg></span></h1>
-        <p>Todo se cuenta cuando la plata realmente entra o sale</p>
+        <p class="subtitulo-reportes">
+            Todo se cuenta cuando la plata realmente entra o sale
+        </p>
     </div>
 
     <!-- TARJETAS -->

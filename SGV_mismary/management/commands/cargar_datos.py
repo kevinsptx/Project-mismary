@@ -676,7 +676,10 @@ class Command(BaseCommand):
         crear_roles_base(forzar=True)
         User = get_user_model()
 
-        for username, grupo in (('admin_demo', 'Administrador'), ('usuario_demo', 'Usuario')):
+        for username, grupo in (
+            ('admin_demo', 'Administrador'),
+            ('usuario_demo', 'Vendedor')
+        ):
             usuario, creado = User.objects.get_or_create(
                 username=username,
                 defaults={'first_name': username.split('_')[0].title(), 'last_name': 'Demo',

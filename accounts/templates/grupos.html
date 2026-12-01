@@ -387,18 +387,32 @@ Grupos | MisMary
     color: #DDB9AE !important;
 }
 
-/* Buscador */
-[data-theme="dark"] .buscador input[type="text"] {
-    background: #2E0508 !important;
-    color: #F8EAE4 !important;
-    border-color: rgba(255, 170, 140, 0.22) !important;
-    box-shadow: none;
+/* Buscador - Modo oscuro */
+
+html[data-theme="dark"] .wrap-mismary .buscador input[type="text"] {
+    background: #302724 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #60504B !important;
+    border-radius: 999px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
 }
 
-[data-theme="dark"] .buscador input::placeholder {
-    color: #C49B91 !important;
+/* Texto interior */
+
+html[data-theme="dark"] .wrap-mismary .buscador input::placeholder {
+    color: #D8CECA !important;
+    opacity: 1 !important;
 }
 
+/* Al seleccionar el campo */
+
+html[data-theme="dark"] .wrap-mismary .buscador input[type="text"]:focus {
+    background: #302724 !important;
+    border-color: #FF6B35 !important;
+    outline: none !important;
+}
 /* Barra de resultados */
 [data-theme="dark"] .resultados-barra h2 {
     color: #F8EAE4 !important;
@@ -411,11 +425,64 @@ Grupos | MisMary
     border-color: rgba(255, 170, 140, 0.22) !important;
 }
 
-/* Tarjetas individuales de grupos */
-[data-theme="dark"] .grupo-tarjeta {
-    background: rgba(104, 14, 22, 0.80) !important;
-    border: 1px solid rgba(255, 170, 140, 0.18) !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.20);
+/* ==========================================
+   GRUPOS REGISTRADOS - MODO NOCHE
+========================================== */
+
+/* Tarjetas de los grupos */
+
+[data-theme="dark"] .wrap-mismary .grupo-tarjeta {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+
+/* Efecto al pasar el cursor */
+
+[data-theme="dark"] .wrap-mismary .grupo-tarjeta:hover {
+    background: #241E1C !important;
+    border-color: #60504B !important;
+    box-shadow: none !important;
+}
+
+
+/* Nombre del grupo */
+
+[data-theme="dark"] .grupo-tarjeta .grupo-nombre {
+    color: #FFFFFF !important;
+    font-size: 18px !important;
+    font-weight: 600;
+}
+
+
+/* Contadores de usuarios y permisos */
+
+[data-theme="dark"] .wrap-mismary .chip-mismary {
+    background: #3D2D25 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+}
+
+
+/* Botón administrar permisos */
+
+[data-theme="dark"] .grupo-acciones .btn-info {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+
+/* Efecto del botón */
+
+[data-theme="dark"] .grupo-acciones .btn-info:hover {
+    background: #403028 !important;
+    border-color: #FF8955 !important;
 }
 
 [data-theme="dark"] .grupo-tarjeta:hover {
@@ -466,6 +533,161 @@ Grupos | MisMary
     color: #FFFFFF !important;
     border-color: #FF9255 !important;
 }
+
+/* ==========================================
+   CAMPO CREAR GRUPO - MODO NOCHE
+========================================== */
+
+/* Apariencia del campo */
+
+html[data-theme="dark"] body input[placeholder="Nombre del nuevo grupo"] {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    border-radius: 30px !important;
+    color: #FFFFFF !important;
+    font-size: 16px !important;
+    font-weight: 500;
+    padding: 12px 20px;
+    min-height: 46px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+/* Texto del campo */
+
+html[data-theme="dark"] body input[placeholder="Nombre del nuevo grupo"]::placeholder {
+    color: #D8CECA !important;
+    font-size: 16px;
+    opacity: 1 !important;
+}
+
+
+/* Borde naranja al seleccionar */
+
+html[data-theme="dark"] body input[placeholder="Nombre del nuevo grupo"]:focus {
+    background: #302724 !important;
+    border: 1px solid #FF8955 !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.18) !important;
+    outline: none !important;
+}
+
+
+/* Adaptación para celulares */
+
+@media (max-width: 700px) {
+
+    html[data-theme="dark"] body input[placeholder="Nombre del nuevo grupo"] {
+        font-size: 16px !important;
+        min-height: 44px;
+        padding: 10px 15px;
+    }
+
+}
+
+
+/* ==========================================
+   GRUPOS REGISTRADOS - MODO NOCHE
+========================================== */
+
+
+/* Tarjetas de los grupos */
+
+html[data-theme="dark"] .wrap-mismary .grupo,
+html[data-theme="dark"] .wrap-mismary .grupo-card,
+html[data-theme="dark"] .wrap-mismary .grupo-item,
+html[data-theme="dark"] .wrap-mismary .grupo-fila,
+html[data-theme="dark"] .wrap-mismary .grupo-row,
+html[data-theme="dark"] .wrap-mismary .tarjeta {
+    background: #241E1C !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+
+/* Nombres de los grupos */
+
+html[data-theme="dark"] .grupo-nombre,
+html[data-theme="dark"] .nombre-grupo,
+html[data-theme="dark"] .grupo-info strong,
+html[data-theme="dark"] .grupo-info h3 {
+    color: #FFFFFF !important;
+    font-size: 18px !important;
+    font-weight: 600;
+}
+
+
+/* Contadores de usuarios y permisos */
+
+html[data-theme="dark"] .wrap-mismary .badge,
+html[data-theme="dark"] .wrap-mismary .chip,
+html[data-theme="dark"] .wrap-mismary .pill,
+html[data-theme="dark"] .wrap-mismary .grupo-badge,
+html[data-theme="dark"] .wrap-mismary .contador {
+    background: #3D2D25 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+}
+
+
+/* Botón administrar permisos */
+
+html[data-theme="dark"] a[href*="/grupos/"].btn-mismary {
+    background: #302724 !important;
+    border: 1px solid #60504B !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] a[href*="/grupos/"].btn-mismary:hover {
+    background: #403028 !important;
+    border-color: #FF8955 !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Adaptación para celulares */
+
+@media (max-width: 700px) {
+
+    html[data-theme="dark"] .grupo-nombre,
+    html[data-theme="dark"] .nombre-grupo {
+        font-size: 17px !important;
+    }
+
+}
+
+
+/* ==========================================
+   BOTÓN ADMINISTRAR PERMISOS - MODO NOCHE
+========================================== */
+
+html[data-theme="dark"] .grupo-acciones .btn-info {
+    background: #FF6B35 !important;
+    border: 1px solid transparent !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+
+/* Efecto al pasar el cursor */
+
+html[data-theme="dark"] .grupo-acciones .btn-info:hover {
+    background: #E85A26 !important;
+    border-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
 
 
 </style>
