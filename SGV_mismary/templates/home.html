@@ -1200,6 +1200,26 @@ Inicio | MisMary
     background: #E95623;
 }
     
+/* ==========================================
+   OCULTAR SECCIONES EN CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    /* Módulos del sistema */
+
+    .modulos-solo-pc {
+        display: none !important;
+    }
+
+    /* Usuarios y grupos */
+
+    .administracion-panel {
+        display: none !important;
+    }
+
+}
+
 
 </style>
 
@@ -1537,7 +1557,7 @@ Inicio | MisMary
              ACCESOS RÁPIDOS
         =================================== -->
 
-        <section class="dashboard-panel">
+        <section class="dashboard-panel modulos-solo-pc">
 
             <div class="panel-titulo">
 
