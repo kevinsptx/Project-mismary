@@ -995,6 +995,7 @@ input[placeholder="Buscar producto por nombre..."]:focus {
                     <th class="col-numero">Precio Compra</th>
                     <th class="col-numero">Precio Venta</th>
                     <th class="col-numero">Cantidad</th>
+                    <th>Fecha de vencimiento</th>
                     <th>Estado</th>
                     <th class="col-acciones">Acciones</th>
                 </tr>
@@ -1021,6 +1022,20 @@ input[placeholder="Buscar producto por nombre..."]:focus {
 
                         <td class="col-numero" data-label="Cantidad">{{ producto.cantidad_disponible }}</td>
 
+                        <td data-label="Fecha de vencimiento">
+
+                            {% if producto.fecha_vencimiento %}
+
+                                {{ producto.fecha_vencimiento|date:"d/m/Y" }}
+
+                            {% else %}
+
+                                Sin registrar
+
+                            {% endif %}
+
+                        </td>
+
                         <td data-label="Estado">
                             {% if producto.cantidad_disponible > 0 %}
                                 <span class="estado estado-disponible">Disponible</span>
@@ -1042,7 +1057,7 @@ input[placeholder="Buscar producto por nombre..."]:focus {
                 {% empty %}
 
                     <tr>
-                        <td colspan="7" class="sin-productos">
+                        <td colspan="8" class="sin-productos">
                             {% if buscar and categoria_id %}
                                 No se encontraron productos que coincidan con "{{ buscar }}" en la categoría seleccionada.
                             {% elif buscar %}

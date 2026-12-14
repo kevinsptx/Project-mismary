@@ -9,7 +9,7 @@ Genera, de forma automática (y repetible), unos ~4 meses de negocio:
   3. Cientos de ventas repartidas por días (más movimiento en fines de
      semana): pagadas, con abonos, con deuda, canceladas con reembolso y
      con reembolso parcial. Siempre hay ventas de hoy y de ayer.
-  4. Gastos hormiga repartidos en todo el período.
+  4. Gastos repartidos en todo el período.
 
 El stock se simula día por día: nunca se vende algo que todavía no ha
 llegado ni queda stock negativo.
@@ -354,7 +354,7 @@ def generar_plan(hoy, dias_total, semilla):
 
             ventas.append(venta)
 
-    # --- Gastos hormiga repartidos en todo el período ---
+    # --- Gastos repartidos en todo el período ---
     gastos = []
     for _ in range(max(8, dias_total // 4)):
         descripcion, minimo, maximo = rng.choice(TIPOS_GASTO_HORMIGA)
@@ -658,7 +658,7 @@ class Command(BaseCommand):
                 )
 
     # ------------------------------------------------------------
-    # 4. Gastos hormiga
+    # 4. Gastos
     # ------------------------------------------------------------
     def crear_gastos(self, plan_gastos):
         for dias, descripcion, valor in plan_gastos:
@@ -703,4 +703,4 @@ class Command(BaseCommand):
         self.stdout.write(f'  Ventas: {Venta.objects.count()}   Deudas pendientes: '
                           f'{Deuda.objects.filter(estado="Pendiente").count()}   '
                           f'Abonos: {Abono.objects.count()}   '
-                          f'Reembolsos: {Reembolso.objects.count()}   Gastos hormiga: {Gasto.objects.count()}')
+                          f'Reembolsos: {Reembolso.objects.count()}   Gastos: {Gasto.objects.count()}')

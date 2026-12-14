@@ -374,6 +374,22 @@ Actualizar Producto | MisMary
             {% endif %}
         </div>
 
+        <div class="campo">
+
+            <label for="{{ form.fecha_vencimiento.id_for_label }}">
+                Fecha de vencimiento *
+            </label>
+        
+            {{ form.fecha_vencimiento }}
+        
+            {% if form.fecha_vencimiento.errors %}
+                <div class="error-campo">
+                    {{ form.fecha_vencimiento.errors }}
+                </div>
+            {% endif %}
+            
+        </div>
+
         <div class="acciones-form">
             <button type="submit" class="btn-mismary">
                 Actualizar producto

@@ -881,7 +881,7 @@ def eliminar_pendiente(request, deuda_id):
 @login_required
 @requiere_permisos('add_gasto')
 def registrar_gasto(request):
-    """Registra un gasto hormiga."""
+    """Registra un gasto."""
     if request.method == 'POST':
         form = GastoForm(request.POST)
 
@@ -900,7 +900,7 @@ def registrar_gasto(request):
 @login_required
 @requiere_permisos('change_gasto')
 def editar_gasto(request, gasto_id):
-    """Edita un gasto hormiga."""
+    """Edita un gasto."""
     gasto = get_object_or_404(Gasto.objects.exclude(tipo='Pedido'), pk=gasto_id)
 
     if request.method == 'POST':
@@ -924,7 +924,7 @@ def editar_gasto(request, gasto_id):
 @login_required
 @requiere_permisos('delete_gasto')
 def eliminar_gasto(request, gasto_id):
-    """Elimina un gasto hormiga (pide confirmación una vez)."""
+    """Elimina un gasto(pide confirmación una vez)."""
     gasto = get_object_or_404(Gasto.objects.exclude(tipo='Pedido'), pk=gasto_id)
 
     if request.method == 'POST':
@@ -947,7 +947,7 @@ def eliminar_gasto(request, gasto_id):
 #    Las devoluciones ya hechas (reembolsos "Devuelto") se restan.
 #
 #  - COSTOS: solo cuentan los pedidos ya RECIBIDOS (desde el día en que
-#    llegaron) más los gastos hormiga. Un pedido pendiente o cancelado
+#    llegaron) más los gastos. Un pedido pendiente o cancelado
 #    todavía no es un costo; se muestra aparte como "Por recibir".
 #
 #  - BALANCE: ingresos netos recibidos - costos.
@@ -1088,7 +1088,7 @@ def datos_ingresos(inicio, fin):
 
 
 def datos_gastos(inicio, fin):
-    """Costos: pedidos RECIBIDOS + gastos hormiga. Los pendientes van aparte."""
+    """Costos: pedidos RECIBIDOS + gastos. Los pendientes van aparte."""
 
     # --- Pedidos que ya llegaron (cuentan desde el día de recepción) ---
     recibidos = (
@@ -1117,7 +1117,7 @@ def datos_gastos(inicio, fin):
 
     total_pedidos = sum((m['valor'] for m in movimientos), Decimal('0'))
 
-    # --- Gastos hormiga (los gastos viejos "Pedido" se ignoran: ahora se
+    # --- Gastos (los gastos viejos "Pedido" se ignoran: ahora se
     #     calculan desde los pedidos recibidos, para no contarlos dos veces) ---
     hormiga = filtrar_por_fecha(Gasto.objects.exclude(tipo='Pedido'), inicio, fin)
 
@@ -1216,7 +1216,7 @@ PESTANAS_REPORTE = {
     'costos': [
         ('Resumen', 'reporte_gastos', 'resumen'),
         ('Detalle', 'reporte_gastos_detalle', 'detalle'),
-        ('Gastos hormiga', 'reporte_gastos_hormiga', 'hormiga'),
+        ('Gastos', 'reporte_gastos_hormiga', 'hormiga'),
         ('Por recibir', 'reporte_gastos_pendientes', 'pendientes'),
     ],
 }
@@ -1313,7 +1313,7 @@ def reporte_gastos_pendientes(request):
 @login_required
 @requiere_permisos('view_gasto')
 def reporte_gastos_hormiga(request):
-    """Gastos hormiga: lista para editar o eliminar."""
+    """Gastos: lista para editar o eliminar."""
     inicio, fin = rango_fechas(request)
 
     gastos = filtrar_por_fecha(
@@ -1442,10 +1442,13 @@ def descargar_reporte(request):
         writer.writerow(['Fecha', 'Tipo', 'Concepto', 'Valor'])
         for mov in datos['movimientos']:
             writer.writerow([
-                mov['fecha'], mov['tipo'], mov['concepto'], int_cop(mov['valor'])
-            ])
+                mov['fecha'],
+                    'Gasto' if mov['tipo'] == 'Hormiga' else mov['tipo'],
+                    mov['concepto'],
+                    int_cop(mov['valor'])
+                ])
         writer.writerow(['', '', 'Pedidos recibidos', int_cop(datos['total_pedidos'])])
-        writer.writerow(['', '', 'Gastos hormiga', int_cop(datos['total_hormiga'])])
+        writer.writerow(['', '', 'Gastos', int_cop(datos['total_hormiga'])])
         writer.writerow(['', '', 'TOTAL COSTOS', int_cop(datos['total'])])
 
     elif tipo == 'clientes_deuda':
@@ -1475,7 +1478,7 @@ def descargar_reporte(request):
         writer.writerow(['Devoluciones', int_cop(ingresos['total_devuelto'])])
         writer.writerow(['Ingresos netos', int_cop(ingresos['total_neto'])])
         writer.writerow(['Pedidos recibidos', int_cop(gastos['total_pedidos'])])
-        writer.writerow(['Gastos hormiga', int_cop(gastos['total_hormiga'])])
+        writer.writerow(['Gastos', int_cop(gastos['total_hormiga'])])
         writer.writerow(['Total costos', int_cop(gastos['total'])])
         writer.writerow(['Balance final', int_cop(ingresos['total_neto'] - gastos['total'])])
 

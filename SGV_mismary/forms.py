@@ -102,11 +102,17 @@ class CategoriaForm(forms.ModelForm):
 class ProductoRegistroForm(forms.ModelForm):
     class Meta:
         model = Producto
-        fields = ['nombre', 'categoria']
+
+        fields = [
+            'nombre',
+            'categoria',
+            'fecha_vencimiento'
+        ]
 
         labels = {
             'nombre': 'Nombre del producto',
             'categoria': 'Categoría',
+            'fecha_vencimiento': 'Fecha de vencimiento',
         }
 
         widgets = {
@@ -118,6 +124,15 @@ class ProductoRegistroForm(forms.ModelForm):
             'categoria': forms.Select(attrs={
                 'class': 'form-control'
             }),
+
+            'fecha_vencimiento': forms.DateInput(
+                format='%Y-%m-%d',
+                attrs={
+                    'class': 'form-control',
+                    'type': 'date',
+                    'required': True
+                }
+            ),
         }
 
     def clean_nombre(self):
@@ -133,10 +148,11 @@ class ProductoForm(forms.ModelForm):
 
         # Datos del producto
         fields = [
-            'nombre',
-            'precio_venta',
-            'cantidad_disponible',
-            'categoria'
+        'nombre',
+        'precio_venta',
+        'cantidad_disponible',
+        'categoria',
+        'fecha_vencimiento'
         ]
 
         labels = {
@@ -144,6 +160,7 @@ class ProductoForm(forms.ModelForm):
             'precio_venta': 'Precio de venta',
             'cantidad_disponible': 'Cantidad disponible',
             'categoria': 'Categoría',
+            'fecha_vencimiento': 'Fecha de vencimiento',
         }
 
         widgets = {
@@ -169,6 +186,16 @@ class ProductoForm(forms.ModelForm):
             'categoria': forms.Select(attrs={
                 'class': 'form-control'
             }),
+
+
+            'fecha_vencimiento': forms.DateInput(
+                format='%Y-%m-%d',
+                attrs={
+                    'class': 'form-control',
+                    'type': 'date',
+                    'required': True
+                    }
+),
         }
 
     def clean_nombre(self):

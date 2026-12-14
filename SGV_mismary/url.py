@@ -62,7 +62,7 @@ urlpatterns = [
     path('proveedores/<int:proveedor_id>/editar/', views.proveedor_update, name='proveedor_update'),
     path('proveedores/<int:proveedor_id>/eliminar/', views.proveedor_delete, name='proveedor_delete'),
 
-    # ----- GASTOS HORMIGA (registrar, editar, eliminar) -----
+    # ----- GASTOS (registrar, editar, eliminar) -----
     path('gastos/registrar/', views.registrar_gasto, name='registrar_gasto'),
     path('gastos/<int:gasto_id>/editar/', views.editar_gasto, name='editar_gasto'),
     path('gastos/<int:gasto_id>/eliminar/', views.eliminar_gasto, name='eliminar_gasto'),

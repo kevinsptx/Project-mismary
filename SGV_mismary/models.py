@@ -43,6 +43,12 @@ class Producto(models.Model):
         default=0
     )
 
+    fecha_vencimiento = models.DateField(
+    verbose_name='Fecha de vencimiento',
+    null=True,
+    blank=False
+)
+
     categoria = models.ForeignKey(
         Categoria,
         on_delete=models.PROTECT,
